@@ -1,8 +1,6 @@
 "use strict";
 /* Gemeinsame Likes ohne Anmeldung. Gespeichert wird nur eine zufällige Kennung dieses Browsers, kein Name. */
 const Likes = (() => {
-  const URL_ONLINE = "";                                   // Adresse des Like-Speichers, leer = Funktion aus
-  const adresse = location.hostname === "localhost" ? "http://localhost:8787" : URL_ONLINE;
   let zahlen = {}, meine = new Set(), bereit = false, geraet = "";
   const lesen = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const merken = (k, v) => { try { localStorage.setItem(k, v); } catch { /* privater Modus: gilt nur bis zum Schließen */ } };
@@ -18,7 +16,7 @@ const Likes = (() => {
     umschalten(an); zahlen[id] = Math.max(0, vorher + (an ? 1 : -1)); alle(id);
     b.parentNode.querySelector(".like-fehler")?.remove();
     try {
-      const r = await fetch(adresse, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, geraet, an }) });
+      const r = await fetch(SPEICHER, { method: "POST", headers: { "Content-Type": "application/json", ...Zugang.kopf() }, body: JSON.stringify({ id, geraet, an }) });
       if (!r.ok) throw 0; zahlen[id] = (await r.json()).anzahl; merken("likes", JSON.stringify([...meine]));
     } catch {
       umschalten(!an); zahlen[id] = vorher;
@@ -35,10 +33,10 @@ const Likes = (() => {
     s.append(p); b.append(s, document.createElement("span")); zeigen(b); b.onclick = () => druecken(id, b); return b;
   }
   async function start(fertig) {
-    if (!adresse) return;
+    if (!GESCHUETZT) return;                              // ohne Anmeldung keine gemeinsamen Likes
     geraet = lesen("geraet") || crypto.randomUUID(); merken("geraet", geraet);
     try { meine = new Set(JSON.parse(lesen("likes") || "[]")); } catch { meine = new Set(); }
-    try { const r = await fetch(adresse); if (!r.ok) throw 0; zahlen = await r.json(); bereit = true; fertig(); } catch { /* Seite läuft ohne Likes weiter */ }
+    try { const r = await fetch(SPEICHER, { headers: Zugang.kopf() }); if (!r.ok) throw 0; zahlen = await r.json(); bereit = true; fertig(); } catch { /* Seite läuft ohne Likes weiter */ }
   }
   return { start, knopf, zahl };
 })();

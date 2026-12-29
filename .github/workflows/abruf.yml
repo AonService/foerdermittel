@@ -36,6 +36,7 @@ jobs:
       url: ${{ steps.seite.outputs.page_url }}
     env:
       TZ: Europe/Berlin
+      DATENSCHLUESSEL: ${{ secrets.DATENSCHLUESSEL }}
     steps:
       - uses: actions/checkout@v7
       - name: Verlauf vom letzten Lauf holen
@@ -44,7 +45,8 @@ jobs:
           zweig=$(git ls-remote --heads origin stand)     # bricht bei Netzfehler ab, statt den Verlauf zu verlieren
           if [ -n "$zweig" ]; then
             git fetch --depth=1 origin stand
-            git show FETCH_HEAD:foerder.db.gz | gunzip > daten/foerder.db
+            git show FETCH_HEAD:foerder.db.bin > "$RUNNER_TEMP/stand.bin"
+            node verschluesseln.mjs auf "$RUNNER_TEMP/stand.bin" daten/foerder.db
           fi
       - name: Tests
         run: python3 tests/test_abruf.py
@@ -53,19 +55,19 @@ jobs:
         run: python3 abruf.py || echo "fehler=1" >> "$GITHUB_OUTPUT"
       - name: Verlauf speichern
         run: |
-          mkdir "$RUNNER_TEMP/stand" && gzip -c daten/foerder.db > "$RUNNER_TEMP/stand/foerder.db.gz"
+          node verschluesseln.mjs zu daten/foerder.db "$RUNNER_TEMP/neu.bin"
           export GIT_INDEX_FILE="$RUNNER_TEMP/index"
-          blob=$(git hash-object -w "$RUNNER_TEMP/stand/foerder.db.gz")
-          git update-index --add --cacheinfo "100644,$blob,foerder.db.gz"
+          blob=$(git hash-object -w "$RUNNER_TEMP/neu.bin")
+          git update-index --add --cacheinfo "100644,$blob,foerder.db.bin"
           export GIT_AUTHOR_NAME=github-actions GIT_COMMITTER_NAME=github-actions
           export GIT_AUTHOR_EMAIL=github-actions@users.noreply.github.com GIT_COMMITTER_EMAIL=github-actions@users.noreply.github.com
           commit=$(git commit-tree "$(git write-tree)" -m "Stand $(date +%F)")
           git push --force origin "$commit:refs/heads/stand"
-      - name: Daten vorhanden?
-        run: test -s web/daten/liste.json
+      - name: Webseite verschlüsselt bauen
+        run: test -s web/daten/liste.json && node verschluesseln.mjs seite web dist
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: web
+          path: dist
       - id: seite
         uses: actions/deploy-pages@v5
       - name: Fehler melden

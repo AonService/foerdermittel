@@ -4,3 +4,5 @@ __pycache__/
 .claude/
 .wrangler/
 node_modules/
+dist/
+.dev.vars

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:8787; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://foerdermittel-likes.aonservice.workers.dev http://localhost:8787; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fördermittel-Übersicht</title>
@@ -11,10 +11,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<form id="anmeldung" class="anmeldung" hidden>
+  <h1>Fördermittel-Übersicht</h1>
+  <label for="passwort">Passwort</label>
+  <input type="password" id="passwort" autocomplete="current-password" autocapitalize="none" required aria-describedby="anmelde-fehler">
+  <p id="anmelde-fehler" role="alert"></p>
+  <button type="submit" id="anmelde-knopf">Öffnen</button>
+</form>
+<div id="app" hidden>
 <header class="kopf">
   <div class="kopf-innen">
     <h1><a href="#">Fördermittel-Übersicht</a></h1>
     <p id="stand" role="status">Daten werden geladen …</p>
+    <button type="button" class="leise" id="abmelden" hidden>Abmelden</button>
   </div>
 </header>
 <p id="warnung" class="warnung" role="alert" hidden></p>
@@ -62,7 +71,9 @@
   <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Auswahl, Kürzung und Zeichenkorrektur durch diese Übersicht.</p>
   <p>Kein Angebot des BMWE. Verbindlich sind nur die offiziellen Richtlinien. Vor einem Antrag bitte bei der Förderstelle nachfragen, ob noch Mittel verfügbar sind.</p>
 </footer>
+</div>
 <dialog id="detail" aria-labelledby="d-titel"><div id="detail-inhalt"></div></dialog>
+<script src="zugang.js"></script>
 <script src="likes.js"></script>
 <script src="app.js"></script>
 </body>

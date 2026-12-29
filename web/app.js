@@ -107,7 +107,7 @@ async function detail(id) {
   if (!$("detail").open) $("detail").showModal();
   $("detail").scrollTop = 0;
   let d;
-  try { const r = await fetch(`daten/p/${id}.json`); if (!r.ok) throw 0; d = await r.json(); }
+  try { d = await Zugang.json("p/" + id); }
   catch { inhalt.lastChild.textContent = "Die Einzelheiten konnten nicht geladen werden. Bitte später noch einmal versuchen."; return; }
   if (new URLSearchParams(location.hash.slice(1)).get("p") !== id) return;
   const fakten = el("dl", { class: "fakten" });
@@ -153,7 +153,7 @@ function auswahl(id, feld) {
   $(id).replaceChildren(el("option", { value: "" }, "Alle"), ...namen.map(x => el("option", { value: x }, x)));
 }
 async function status() {
-  const r = await fetch("daten/status.json"); if (!r.ok) throw 0; const s = await r.json();
+  const s = await Zugang.json("status");
   if (s.erfolg) $("stand").textContent = `Zuletzt geprüft: ${datum(s.erfolg.zeit)}, ${s.erfolg.zeit.slice(11, 16)} Uhr`;
   const alt = s.erfolg && Date.now() - new Date(s.erfolg.zeit) > 5 * 24 * 3600e3;
   $("warnung").hidden = !s.fehler && !alt;
@@ -164,7 +164,7 @@ async function status() {
 async function laden() {
   const neu = await status(); if (!neu) { $("stand").textContent = "Der erste Abruf läuft. Das dauert etwa eine Minute."; return; }
   if (neu === stempel) return;
-  const [l, a] = await Promise.all(["liste", "aenderungen"].map(async n => { const r = await fetch(`daten/${n}.json`); if (!r.ok) throw 0; return r.json(); }));
+  const [l, a] = await Promise.all(["liste", "aenderungen"].map(Zugang.json));
   programme = l; aenderungen = a; const erstes = !stempel; stempel = neu;
   for (const p of programme) { p._t = falten(p.titel); p._s = falten([p.titel, p.suche, p.thema.join(" "), p.gebiet.join(" ")].join(" ")); }
   for (const [id, feld] of [["gebiet", "gebiet"], ["thema", "thema"], ["art", "art"], ["geber", "geber"]]) auswahl(id, feld);
@@ -174,7 +174,7 @@ for (const [z, [name]] of Object.entries(WER)) {
   const b = el("button", { type: "button", value: z }, name); b.onclick = () => setzen({ wer: z }); $("zielgruppen").append(b);
 }
 $("weg").append(el("option", { value: "" }, "Egal"), ...Object.entries(WEG).map(([k, v]) => el("option", { value: k }, v)));
-Likes.start(() => { $("sortieren").querySelector("[value=likes]").hidden = false; if (stempel) zeichnen(); });
+Zugang.bereit.then(() => Likes.start(() => { $("sortieren").querySelector("[value=likes]").hidden = false; if (stempel) zeichnen(); }));
 let warten; $("q").oninput = () => { clearTimeout(warten); warten = setTimeout(() => setzen({ q: $("q").value }), 150); };
 for (const k of ["weg", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) $(k).onchange = () => setzen({ [k]: $(k).value });
 for (const k of ["bundesweit", "geschlossen"]) $(k).onchange = () => setzen({ [k]: $(k).checked ? "1" : "" });
@@ -187,4 +187,4 @@ $("detail").onclose = () => { if (new URLSearchParams(location.hash.slice(1)).ge
 $("detail").onclick = e => { if (e.target === $("detail")) zu(); };
 window.onhashchange = ausAdresse;
 const versuch = () => laden().catch(() => { if (!stempel) $("stand").textContent = "Noch keine Daten. Der erste Abruf dauert etwa eine Minute."; });
-versuch(); setInterval(versuch, location.hostname === "localhost" ? 60000 : 900000);
+Zugang.bereit.then(() => { versuch(); setInterval(versuch, location.hostname === "localhost" ? 60000 : 900000); });
