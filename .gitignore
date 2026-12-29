@@ -2,3 +2,5 @@ daten/
 web/daten/
 __pycache__/
 .claude/
+.wrangler/
+node_modules/

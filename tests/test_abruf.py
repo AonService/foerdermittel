@@ -77,6 +77,17 @@ class Test(unittest.TestCase):
     def test_kurztext_beginnt_mit_inhalt(self):
         inhalt = "Gefördert wird der Austausch alter Heizungen in Wohngebäuden."
         self.assertEqual(abruf.kern(f"<h4>Rechtsgrundlage</h4><p>BAnz AT</p><h4>Ziel und Gegenstand</h4><p>{inhalt}</p>"), inhalt)
+    def test_antragswege(self):
+        def W(satz, richtlinie=""): return set(abruf.antragswege({"procMethod": "", "procInfluence": "", "summary": f"<p>{satz}</p>", "regulatoryFWork": "", "bodyText": richtlinie}))
+        self.assertEqual(W("Richten Sie Ihren Antrag bitte vor Beginn an Ihre Hausbank oder ein anderes Kreditinstitut Ihrer Wahl."), {"hausbank"})
+        self.assertEqual(W("Richten Sie Ihren Antrag bitte an die NRW.BANK."), {"selbst"})
+        self.assertEqual(W("Anträge sind über die Hausbank einzureichen oder direkt zu richten an die MBG."), {"hausbank", "selbst"})
+        self.assertEqual(W("Ihren Antrag stellen Sie über ein Finanzierungsinstitut an die IFB Hamburg."), {"hausbank"})
+        self.assertEqual(W("Ihren Antrag richten Sie an die Handwerkskammer Berlin."), {"kammer"})
+        self.assertEqual(W("Stellen Sie Ihren Antrag bei der Landwirtschaftskammer Niedersachsen."), {"selbst"})
+        self.assertEqual(W("Der Verbundkoordinator reicht die Projektskizze elektronisch ein."), {"koordinator"})
+        self.assertEqual(W("Die Verpflichtungen der Bürgschaftsbank werden auf Grundlage des Gesetzes durch die Hausbank wahrgenommen."), set())
+        self.assertEqual(W("Gefördert werden Maschinen.", "<p>Der Antrag ist bei der Bewilligungsbehörde einzureichen.</p>"), {"selbst"})
     def test_zeitplan(self):
         E, f = {"erfolg": {"zeit": "2027-01-04T15:03:00"}}, start.faellig
         self.assertTrue(f({}, dt.datetime(2027, 1, 5, 9)))

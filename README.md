@@ -19,3 +19,14 @@ Quelle: XML-Export der Förderdatenbank des Bundes (BMWE, CC BY 4.0). Braucht nu
 `.github/workflows/abruf.yml` läuft alle 3 Tage (am 1., 4., 7. … jedes Monats) um 15 Uhr auf GitHub, auch wenn der eigene Computer aus ist: Export laden, vergleichen,
 Webseite auf GitHub Pages veröffentlichen. Der Verlauf liegt komprimiert im Zweig `stand`. Schlägt der Abruf fehl, bleibt der
 letzte gute Stand online und der Lauf wird als fehlgeschlagen markiert.
+
+## Wer stellt den Antrag?
+
+Die Förderdatenbank hat dafür kein Feld. `antragswege()` in `abruf.py` erkennt den Weg über feste Textregeln (selbst, Hausbank,
+Kammer/Leitstelle, Projektkoordinator) und speichert den Originalsatz als Beleg. Ohne klaren Satz steht dort „nicht angegeben“.
+
+## Likes
+
+`likes/` enthält den gemeinsamen Speicher (Cloudflare Worker mit D1-Datenbank). Gespeichert werden nur Programm-Kennung und eine
+zufällige Kennung des Browsers. Die Adresse steht in `web/likes.js` (`URL_ONLINE`) und muss auch in der Zeile
+`Content-Security-Policy` in `web/index.html` stehen. Lokal testen: `cd likes && npx wrangler dev --local --port 8787`.

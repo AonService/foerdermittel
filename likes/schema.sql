@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS likes(programm TEXT NOT NULL, geraet TEXT NOT NULL, PRIMARY KEY(programm, geraet)) WITHOUT ROWID;

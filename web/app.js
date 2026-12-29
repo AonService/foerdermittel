@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const PRO_SEITE = 30, LEER = { wer: "", q: "", gebiet: "", bundesweit: "1", thema: "", art: "", geber: "", frist: "", geschlossen: "", sortieren: "passend", ansicht: "liste" };
+const PRO_SEITE = 30, LEER = { wer: "", weg: "", q: "", gebiet: "", bundesweit: "1", thema: "", art: "", geber: "", frist: "", geschlossen: "", sortieren: "passend", ansicht: "liste" };
 const WER = {
   "": ["Alle"],
   vor: ["Noch nicht gegründet", "Programme, die laut Quelle für Existenzgründer sind. Oft muss der Antrag vor der Gründung gestellt werden, bitte in den Voraussetzungen prüfen."],
@@ -8,6 +8,10 @@ const WER = {
   jung: ["1–2 Jahre am Markt", "Oben stehen Programme, die dieses Alter nennen, danach Programme für Unternehmen jeden Alters."],
   alt: ["3 Jahre und länger", "Oben stehen Programme, die dieses Alter nennen, danach Programme für Unternehmen jeden Alters."],
   privat: ["Privatpersonen"],
+};
+const WEG = {
+  selbst: "Selbst, direkt bei der Förderstelle", hausbank: "Über die Hausbank", kammer: "Über Kammer oder Leitstelle",
+  koordinator: "Projektkoordinator bei Verbundprojekten", ohne: "Nicht angegeben",
 };
 const ALTER = { 2: "Passt laut Quelle zu deiner Phase", 1: "Alter der Firma egal", 0: "Alter nicht angegeben, bitte prüfen" };
 let programme = [], aenderungen = [], f = { ...LEER }, sichtbar = PRO_SEITE, treffer = [], stempel = "";
@@ -27,6 +31,7 @@ const gesperrt = p => p.status === "zu" || p.status === "pause";
 function passt(p, x, woerter) {
   if (p.entfernt || (!x.geschlossen && gesperrt(p))) return false;
   if (x.wer === "privat" ? !p.ziel.includes("Privatpersonen") : x.wer && !(x.wer in p.phase)) return false;
+  if (x.weg && !(x.weg === "ohne" ? !p.weg.length : p.weg.includes(x.weg))) return false;
   if (x.gebiet && !p.gebiet.includes(x.gebiet) && !(x.bundesweit && p.gebiet.includes("Bundesweit"))) return false;
   if (x.thema && !p.thema.includes(x.thema)) return false;
   if (x.art && !p.art.includes(x.art)) return false;
@@ -40,6 +45,7 @@ function suchen() {
   const nach = {
     neu: (a, b) => b.datum.localeCompare(a.datum),
     frist: (a, b) => (naechste(a) || "9").localeCompare(naechste(b) || "9"),
+    likes: (a, b) => Likes.zahl(b.id) - Likes.zahl(a.id) || b.datum.localeCompare(a.datum),
     name: (a, b) => a.titel.localeCompare(b.titel, "de"),
     passend: (a, b) => (b.phase[f.wer] ?? 0) - (a.phase[f.wer] ?? 0) || b.datum.localeCompare(a.datum),
   }[f.sortieren] || (() => 0);
@@ -56,7 +62,9 @@ function eintrag(p) {
     el("h2", {}, el("a", { href: "#p=" + p.id }, p.titel)),
     el("p", { class: "zeile" }, marken(p), [p.gebiet.join(", "), p.art.join(", "), p.ziel.join(", ")].filter(Boolean).join(" · ")),
     f.wer in p.phase ? el("p", { class: "zeile" }, el("span", { class: "marke" + (p.phase[f.wer] ? "" : " stopp") }, ALTER[p.phase[f.wer]])) : null,
+    el("p", { class: "zeile" }, "Antrag: " + (p.weg.length ? p.weg.map(w => WEG[w]).join(" oder ") : "in der Quelle nicht angegeben")),
     el("p", {}, p.kurz),
+    Likes.knopf(p.id),
     n ? el("p", { class: "frist" }, el("span", { class: "marke" }, "Datum im Fristtext: " + datum(n)), p.frist.length > 220 ? p.frist.slice(0, 220) + " …" : p.frist) : null);
 }
 function zeichnen() {
@@ -64,7 +72,7 @@ function zeichnen() {
   $("ansicht-liste").hidden = f.ansicht !== "liste"; $("ansicht-aenderungen").hidden = f.ansicht !== "aenderungen";
   document.querySelectorAll("#zielgruppen button").forEach(b => b.setAttribute("aria-pressed", b.value === f.wer));
   $("wer-hinweis").textContent = WER[f.wer]?.[1] || ""; $("wer-hinweis").hidden = !WER[f.wer]?.[1];
-  for (const k of ["q", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) if ($(k).value !== f[k]) $(k).value = f[k];
+  for (const k of ["q", "weg", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) if ($(k).value !== f[k]) $(k).value = f[k];
   for (const k of ["bundesweit", "geschlossen"]) $(k).checked = !!f[k];
   $("bundesweit").disabled = !f.gebiet || f.gebiet === "Bundesweit";
   suchen();
@@ -108,6 +116,7 @@ async function detail(id) {
     if (v) fakten.append(el("dt", {}, k), el("dd", {}, v));
   // Der HTML-Text wurde beim Abruf auf erlaubte Formatierung reduziert (Klasse Sauber in abruf.py).
   const text = h => { const t = el("div", { class: "text" }); t.innerHTML = h; return t; };
+  const wege = Object.entries(d.wege).map(([k, satz]) => el("li", {}, el("strong", {}, WEG[k]), el("br"), "„" + satz + "“"));
   const teil = (t, h) => h ? [el("h3", {}, t), text(h)] : [];
   const kontakt = d.kontakte.map(k => { const e = el("p", {}, el("strong", {}, k.name || "Kontakt"));
     if (k.adresse) e.append(el("br"), k.adresse);
@@ -117,9 +126,10 @@ async function detail(id) {
   const links = d.links.map(l => el("li", {}, el("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.titel || l.url)));
   const richtlinie = d.richtlinie ? el("details", {}, el("summary", {}, "Richtlinie und Rechtsgrundlage"), text(d.richtlinie)) : null;
   if (richtlinie && !d.summary) richtlinie.open = true;
-  inhalt.replaceChildren(kopf, titel, ...[marken(p)].filter(Boolean), fakten,
+  inhalt.replaceChildren(kopf, titel, ...[marken(p), Likes.knopf(p.id)].filter(Boolean), fakten,
     el("a", { class: "offiziell", href: d.original, target: "_blank", rel: "noopener noreferrer" }, "Offizielle Seite öffnen"),
     ...(richtlinie?.open ? [richtlinie] : []),
+    el("h3", {}, "Wer stellt den Antrag?"), wege.length ? el("ul", {}, ...wege) : el("p", {}, "Die Förderdatenbank nennt den Antragsweg nicht. Bitte in der Richtlinie oder bei der Förderstelle nachsehen."),
     ...teil("Was wird gefördert?", d.summary), ...teil("Fristen", d.frist), ...teil("Voraussetzungen", d.voraussetzungen), ...teil("Antragsverfahren", d.verfahren), ...teil("Unterlagen", d.unterlagen),
     ...(links.length ? [el("h3", {}, "Weiterführende Links"), el("ul", {}, ...links)] : []),
     ...(kontakt.length ? [el("h3", {}, "Kontakt"), ...kontakt] : []), ...(richtlinie && !richtlinie.open ? [richtlinie] : []));
@@ -163,8 +173,10 @@ async function laden() {
 for (const [z, [name]] of Object.entries(WER)) {
   const b = el("button", { type: "button", value: z }, name); b.onclick = () => setzen({ wer: z }); $("zielgruppen").append(b);
 }
+$("weg").append(el("option", { value: "" }, "Egal"), ...Object.entries(WEG).map(([k, v]) => el("option", { value: k }, v)));
+Likes.start(() => { $("sortieren").querySelector("[value=likes]").hidden = false; if (stempel) zeichnen(); });
 let warten; $("q").oninput = () => { clearTimeout(warten); warten = setTimeout(() => setzen({ q: $("q").value }), 150); };
-for (const k of ["gebiet", "thema", "art", "geber", "frist", "sortieren"]) $(k).onchange = () => setzen({ [k]: $(k).value });
+for (const k of ["weg", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) $(k).onchange = () => setzen({ [k]: $(k).value });
 for (const k of ["bundesweit", "geschlossen"]) $(k).onchange = () => setzen({ [k]: $(k).checked ? "1" : "" });
 $("filter").onreset = e => { e.preventDefault(); setzen({ ...LEER }); };
 $("filter").onsubmit = e => e.preventDefault();

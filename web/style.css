@@ -57,3 +57,6 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .offiziell{display:inline-block;background:var(--akzent);color:var(--auf-akzent);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
 summary{cursor:pointer;font-weight:600;font-size:1.1rem;margin-top:28px}
 @media(max-width:760px){.zahlen{grid-template-columns:1fr 1fr}.zahlen button{padding-left:0;border-left:0}.spalten{grid-template-columns:minmax(0,1fr)}#filter-auf{display:block}.filter:not(.offen){display:none}#detail-inhalt{padding-inline:18px}.fakten{grid-template-columns:1fr;gap:0}.fakten dd{margin-bottom:8px}}
+.like{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linie);background:var(--flaeche);border-radius:8px;padding:5px 12px;margin:6px 0;cursor:pointer;font-size:.92rem}
+.like[aria-pressed=true]{background:var(--zart);border-color:var(--akzent);font-weight:600}.like svg{width:1.1em;height:1.1em;fill:none;stroke:var(--akzent);stroke-width:2}.like[aria-pressed=true] svg{fill:var(--akzent)}
+.like-fehler{color:var(--warn);font-size:.9rem;margin-left:8px}

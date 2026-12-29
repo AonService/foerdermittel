@@ -250,6 +250,48 @@ def phasen(ziel, alter):
     return aus
 
 
+# Wer stellt den Antrag? Die Quelle hat dafür kein Feld, deshalb feste Textregeln. Jeder Treffer behält seinen Satz als Beleg.
+_ANTRAG = r"(?:\w*[Aa]ntr[aä]g(?:e|s|es|en)?|Antragstellung|Antragsunterlagen|\w*[Ss]kizzen?|Projektvorschl[aä]ge?|Bewerbung(?:en)?|Förderung|Zuschuss|\w*[Dd]arlehen|\w*[Kk]redit|Bürgschaft|Unterlagen|Beteiligung\w*)"
+_BANK = r"(?:Hausbank(?:en)?|Kreditinstitut\w*|Geschäftsbank\w*|Finanzierungsinstitut\w*|Kreditgeber\w*|Finanzierungspartner\w*|Bank Ihrer Wahl)"
+_KAMMER = r"(?:Handwerkskammer\w*|Industrie- und Handelskammer\w*|Ingenieurkammer\w*|Kammer|IHK|HWK|Leitstelle\w*)"
+_KOORD = r"(?:\w*[Kk]oordinator(?:in|en)?|Verbundkoordination|Konsortialführ\w*|Lead ?[Pp]artner\w*)"
+_SIE = r"(?:[Ss]tellen|[Rr]eichen|[Rr]ichten|[Ss]enden|[Bb]eantragen|[Ll]egen) Sie\b"
+_VERB = r"(?:zu stellen|zu richten|zu beantragen|einzureichen|vorzulegen|gestellt|eingereicht|gerichtet|beantragt|stellen|einreichen|beantragen)"
+WEGE = {
+    "hausbank": [_SIE + r".{0,170}\b(?:bei|über|an)\b (?:[\w/-]+ ){0,4}" + _BANK,
+                 r"[Aa]ntr[aä]g\w*.{0,60}\b(?:ist|sind|wird|werden|erfolgt|kann|können|müssen)\b.{0,80}\b(?:bei|über|durch|von)\b (?:[\w/-]+ ){0,3}" + _BANK,
+                 _BANK + r" (?:stellt|beantragt|leitet|reicht)\b.{0,80}[Aa]ntr[aä]g", r"nicht direkt, sondern .{0,40}über .{0,30}" + _BANK],
+    "kammer": [_SIE + r".{0,150}\b(?:bei|über|an)\b (?:\w+ ){0,3}" + _KAMMER + r"\b",
+               _ANTRAG + r".{0,60}\b(?:ist|sind|wird|werden)\b.{0,80}\b(?:bei|über|an)\b (?:\w+ ){0,3}" + _KAMMER + r"\b"],
+    "koordinator": [_KOORD + r".{0,200}\b(?:reicht|reichen|legt|legen|vorzulegen|einzureichen|einreichen)\b", r"[Ss]kizze.{0,80}(?:durch|von) (?:\w+ ){0,3}" + _KOORD],
+    "selbst": [_SIE + r".{0,220}?" + _ANTRAG, _ANTRAG + r" (?:\w+ ){0,6}" + _SIE, r"Sie (?:können|müssen) .{0,120}" + _ANTRAG + r".{0,120}" + _VERB,
+               r"[Aa]ntr[aä]ge?\b.{0,60}\b(?:ist|sind|können|kann|müssen|muss)\b.{0,160}\b(?:bei|an|beim|über)\b.{0,160}" + _VERB],
+}
+_WEGE = {k: [re.compile(r) for r in v] for k, v in WEGE.items()}
+
+
+def antragswege(h):
+    """Antragsweg -> Belegsatz. Kurze, redaktionelle Texte zählen vor dem langen Richtlinientext."""
+    aus = {}
+    for stufe in (("procMethod", "procInfluence", "summary"), ("regulatoryFWork", "bodyText")):
+        for feld in stufe:
+            t = klartext(re.sub(r"</(?:p|li|h4|td|th)>|<br>", " ¶ ", h[feld]))
+            for satz in re.split(r"\s*¶\s*|(?<=[a-zäöüß)“]{2})[.!?]\s+(?=[A-ZÄÖÜ„])", t):
+                if not re.search(r"[Aa]ntr[aä]g|[Kk]izze|reichen|richten|stellen|" + _BANK, satz) or re.search(r"\bkönnen .{0,60}\bnicht beantrag|\bnicht über ein", satz):
+                    continue
+                treffer = [k for k, rs in _WEGE.items() if any(r.search(satz) for r in rs)]
+                # Bank oder Kammer im selben Satz: nur dann auch "selbst", wenn der direkte Weg genannt ist
+                if {"hausbank", "kammer", "koordinator"} & set(treffer) and "selbst" in treffer and not re.search(r"\b(?:direkt|unmittelbar)\b", satz):
+                    treffer.remove("selbst")
+                if "hausbank" in treffer and re.search(r"\boder (?:auch )?(?:direkt|unmittelbar)\b", satz) and "selbst" not in treffer:
+                    treffer.append("selbst")
+                for k in treffer:
+                    aus.setdefault(k, satz.strip()[:400])
+        if aus:
+            break
+    return aus
+
+
 def kern(h):
     """Ohne Kurzbeschreibung: Text ab der Überschrift nehmen, die den Inhalt nennt, statt der Rechtsgrundlage."""
     m = re.search(r"<h4>[^<]*(?:Ziel und Gegenstand|Gegenstand der Förderung|Förderziel|Zuwendungszweck)[^<]*</h4>(.+)", h, re.S)
@@ -272,6 +314,7 @@ def programm_bauen(pf, P, links, kontakte, adressen):
     geber = werte("Foerdergeber", GEBER) or [{"Bund": "Bund", "Land": "Land", "EU": "EU"}.get(ordner, "Sonstige")]
     ext = [links[x] for x in dict.fromkeys(ziele(P.get("cl2CustServices"))) if x in links and links[x]["url"]]
     kon = [k for k in (kontakt_bauen(x, kontakte, adressen, links) for x in dict.fromkeys(ziele(P.get("cl2Contacts")))) if k]
+    wege = antragswege(h)
     # Prüfsummen auf Rohdaten: Änderungen an diesem Programm erzeugen so keine falschen "geändert"-Meldungen
     H = lambda s: hashlib.sha256(s.encode()).hexdigest()[:16]
     summen = {TEXTFELDER[n]: H(roh(P.get(n))) for n in TEXTFELDER}
@@ -287,11 +330,12 @@ def programm_bauen(pf, P, links, kontakte, adressen):
         "titel": t["title"] or pf.rsplit("/", 1)[1], "kurz": kurz[:320].rsplit(" ", 1)[0] + " …" if len(kurz) > 320 else kurz,
         "gebiet": list(dict.fromkeys(werte("Foerdergebiet", GEBIETE))), "ziel": zg, "thema": werte("Foerderbereich", THEMEN),
         "art": werte("Foerderart", ARTEN), "groesse": werte("Unternehmensgroesse", GROESSEN), "geber": geber,
+        "weg": list(wege),
         "phase": phasen(kat.get("Foerderberechtigte", set()), kat.get("Unternehmensalter", set())),
         "status": status_aus(t["header"]), "hinweis": t["header"], "frist": frist[:400], "fristdaten": daten_im_text(frist),
         "datum": roh(P.get("dateOfIssue"))[:10],
         "suche": " ".join((roh(P.get("keywords")), t["teaserText"], t["summary"] or t["bodyText"][:2500], " ".join(k.get("name", "") for k in kon))),
-        "detail": {"summary": h["summary"], "voraussetzungen": h["regulatoryFWork"], "frist": h["procInfluence"],
+        "detail": {"wege": wege, "summary": h["summary"], "voraussetzungen": h["regulatoryFWork"], "frist": h["procInfluence"],
                    "verfahren": h["procMethod"], "unterlagen": h["competenceDescr"], "richtlinie": h["bodyText"],
                    "links": ext, "kontakte": kon, "original": "https://www.foerderdatenbank.de" + pf.replace("/BMWI", "", 1) + ".html"},
         "summen": summen,

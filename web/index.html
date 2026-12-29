@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:8787; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fördermittel-Übersicht</title>
@@ -34,6 +34,7 @@
     </div>
     <div class="spalten">
       <form class="filter" id="filter">
+        <label>Wer stellt den Antrag?<select id="weg"></select></label>
         <label>Bundesland<select id="gebiet"></select></label>
         <label class="haken"><input type="checkbox" id="bundesweit" checked> Bundesweite Programme dazu</label>
         <label>Thema<select id="thema"></select></label>
@@ -47,7 +48,7 @@
       </form>
       <div class="ergebnis">
         <div class="ergebnis-kopf"><p id="anzahl" role="status"></p>
-          <label class="sortieren">Sortieren <select id="sortieren"><option value="passend">Passendste zuerst</option><option value="neu">Neueste zuerst</option>
+          <label class="sortieren">Sortieren <select id="sortieren"><option value="passend">Passendste zuerst</option><option value="likes" hidden>Meiste Likes zuerst</option><option value="neu">Neueste zuerst</option>
           <option value="frist">Nächste Frist zuerst</option><option value="name">Name A–Z</option></select></label></div>
         <ul class="liste" id="liste"></ul>
         <button type="button" id="mehr" hidden>Mehr anzeigen</button>
@@ -62,6 +63,7 @@
   <p>Kein Angebot des BMWE. Verbindlich sind nur die offiziellen Richtlinien. Vor einem Antrag bitte bei der Förderstelle nachfragen, ob noch Mittel verfügbar sind.</p>
 </footer>
 <dialog id="detail" aria-labelledby="d-titel"><div id="detail-inhalt"></div></dialog>
+<script src="likes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
