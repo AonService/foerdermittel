@@ -99,6 +99,18 @@ class Test(unittest.TestCase):
                 self.assertEqual(b["termine"], sorted(dt.date.fromisoformat(t).isoformat() for t in b["termine"]))
                 self.assertTrue(all(b[k] for k in ("titel", "wann", "kurz", "achtung")) and b["quellen"])
                 self.assertTrue(all(abruf.sichere_url(q["url"]) for q in b["quellen"]))
+    def test_berater(self):
+        def B(text, richtlinie=""): return abruf.berater({"title": "", "summary": text, "procMethod": "", "regulatoryFWork": "", "bodyText": richtlinie})
+        x = B("<p>Das Land unterstützt Sie bei der Inanspruchnahme externer Beratungsleistungen.</p>"); self.assertEqual((x["kosten"], x["zulassung"]), ("ja", ""))
+        self.assertIn("externer Beratungsleistungen", x["kostensatz"])
+        x = B("<p>Nicht gefördert werden:</p><ul><li>Personalkosten</li><li>Ausgaben für Unternehmensberatungen</li></ul>"); self.assertEqual(x["kosten"], "nein")
+        self.assertEqual(B("<p>Gefördert werden:</p><ul><li>externe Beratungsleistungen</li></ul><p>Nicht förderfähig sind Beratungen, die</p><ul><li>Rechtsfragen betreffen</li></ul>")["kosten"], "teils")
+        self.assertEqual(B("<p>Bitte vereinbaren Sie vor Antragstellung ein kostenloses Beratungsgespräch zur Förderung.</p>")["kosten"], "")
+        self.assertEqual(B("<p>Die Beratung darf ausschließlich durch vom BAFA gelistete Beratungsunternehmen durchgeführt werden.</p>")["zulassung"], "ja")
+        self.assertEqual(B("<p>Die erforderliche Qualifikation des Beraters ist nachzuweisen.</p>")["zulassung"], "quali")
+        self.assertEqual(B("<p>Die Kosten müssen durch eine Steuerberaterin bestätigt werden, die zugelassen ist.</p>")["zulassung"], "")
+        for k, v in abruf.BERATER_GEPRUEFT.items():
+            self.assertRegex(k, r"^[0-9a-f]{12}$"); self.assertTrue(abruf.sichere_url(v["quelle"]["url"]))
     def test_zeitplan(self):
         E, f = {"erfolg": {"zeit": "2027-01-04T15:03:00"}}, start.faellig
         self.assertTrue(f({}, dt.datetime(2027, 1, 5, 9)))

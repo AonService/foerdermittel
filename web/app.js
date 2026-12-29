@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const PRO_SEITE = 30, LEER = { stufe: "", wer: "", weg: "", q: "", gebiet: "", bundesweit: "1", thema: "", art: "", geber: "", frist: "", geschlossen: "", sortieren: "passend", ansicht: "liste" };
+const PRO_SEITE = 30, LEER = { stufe: "", wer: "", weg: "", beratung: "", zulassung: "", q: "", gebiet: "", bundesweit: "1", thema: "", art: "", geber: "", frist: "", geschlossen: "", sortieren: "passend", ansicht: "liste" };
 const WER = {
   "": ["Alle"],
   vor: ["Noch nicht gegründet", "Programme, die laut Quelle für Existenzgründer sind. Oft muss der Antrag vor der Gründung gestellt werden, bitte in den Voraussetzungen prüfen."],
@@ -13,6 +13,9 @@ const WEG = {
   selbst: "Selbst, direkt bei der Förderstelle", hausbank: "Über die Hausbank", kammer: "Über Kammer oder Leitstelle",
   koordinator: "Projektkoordinator bei Verbundprojekten", ohne: "Nicht angegeben",
 };
+const BERATUNG = { ja: "Ja", teils: "Ja, teilweise", nein: "Nein", ohne: "Nicht angegeben" };
+const ZULASSUNG = { ja: "Zulassung nötig", quali: "Qualifikation nötig", ohne: "Nicht angegeben" };
+const beraterZeile = p => `Beratungskosten bezahlt: ${BERATUNG[p.beratung || "ohne"].toLowerCase()} · Berater: ${p.zulassung ? ZULASSUNG[p.zulassung] : "Zulassung nicht angegeben"}`;
 const ALTER = { 2: "Passt laut Quelle zu deiner Phase", 1: "Alter der Firma egal", 0: "Alter nicht angegeben, bitte prüfen" };
 const STUFEN = { bestaetigt: ["Bestätigt", "steht fest"], angekuendigt: ["Angekündigt", "geplant, kann sich ändern"], moeglich: ["Möglich", "noch unsicher"] };
 let bald = { eintraege: [], ohne_fund: [] };
@@ -34,6 +37,8 @@ function passt(p, x, woerter) {
   if (p.entfernt || (!x.geschlossen && gesperrt(p))) return false;
   if (x.wer === "privat" ? !p.ziel.includes("Privatpersonen") : x.wer && !(x.wer in p.phase)) return false;
   if (x.weg && !(x.weg === "ohne" ? !p.weg.length : p.weg.includes(x.weg))) return false;
+  if (x.beratung && !(x.beratung === "ja" ? ["ja", "teils"].includes(p.beratung) : (p.beratung || "ohne") === x.beratung)) return false;
+  if (x.zulassung && (p.zulassung || "ohne") !== x.zulassung) return false;
   if (x.gebiet && !p.gebiet.includes(x.gebiet) && !(x.bundesweit && p.gebiet.includes("Bundesweit"))) return false;
   if (x.thema && !p.thema.includes(x.thema)) return false;
   if (x.art && !p.art.includes(x.art)) return false;
@@ -65,6 +70,7 @@ function eintrag(p) {
     el("p", { class: "zeile" }, marken(p), [p.gebiet.join(", "), p.art.join(", "), p.ziel.join(", ")].filter(Boolean).join(" · ")),
     f.wer in p.phase ? el("p", { class: "zeile" }, el("span", { class: "marke" + (p.phase[f.wer] ? "" : " stopp") }, ALTER[p.phase[f.wer]])) : null,
     el("p", { class: "zeile" }, "Antrag: " + (p.weg.length ? p.weg.map(w => WEG[w]).join(" oder ") : "in der Quelle nicht angegeben")),
+    el("p", { class: "zeile" }, beraterZeile(p)),
     el("p", {}, p.kurz),
     Likes.knopf(p.id),
     n ? el("p", { class: "frist" }, el("span", { class: "marke" }, "Datum im Fristtext: " + datum(n)), p.frist.length > 220 ? p.frist.slice(0, 220) + " …" : p.frist) : null);
@@ -75,7 +81,7 @@ function zeichnen() {
   baldZeichnen();
   document.querySelectorAll("#zielgruppen button").forEach(b => b.setAttribute("aria-pressed", b.value === f.wer));
   $("wer-hinweis").textContent = WER[f.wer]?.[1] || ""; $("wer-hinweis").hidden = !WER[f.wer]?.[1];
-  for (const k of ["q", "weg", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) if ($(k).value !== f[k]) $(k).value = f[k];
+  for (const k of ["q", "weg", "beratung", "zulassung", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) if ($(k).value !== f[k]) $(k).value = f[k];
   for (const k of ["bundesweit", "geschlossen"]) $(k).checked = !!f[k];
   $("bundesweit").disabled = !f.gebiet || f.gebiet === "Bundesweit";
   suchen();
@@ -99,6 +105,8 @@ function baldZeichnen() {
     el("p", {}, b.kurz),
     b.betrag ? el("p", {}, el("strong", {}, "Höhe: "), b.betrag) : null,
     el("p", {}, el("strong", {}, "Wichtig: "), b.achtung),
+    el("p", {}, el("strong", {}, "Beratungskosten bezahlt? "), BERATUNG[b.beratung || "ohne"] + ". " + b.beratung_text),
+    el("p", {}, el("strong", {}, "Berater mit Zulassung? "), ZULASSUNG[b.zulassung || "ohne"] + ". " + b.zulassung_text),
     el("p", { class: "zeile" }, "Quelle: ", ...b.quellen.flatMap((q, i) => [i ? ", " : "", el("a", { href: q.url, target: "_blank", rel: "noopener noreferrer" }, q.titel), q.amtlich ? "" : " (nicht amtlich)"])),
     Likes.knopf(b.id))) : [el("li", { class: "leer" }, "Dazu gibt es keinen Eintrag. Nimm einen Filter weg.")]));
   const fehlt = f.gebiet && bald.ohne_fund.includes(f.gebiet) ? ` Für ${f.gebiet} selbst wurde nichts Belegtes gefunden, hier stehen nur Bund und EU.` : "";
@@ -142,6 +150,14 @@ async function detail(id) {
   // Der HTML-Text wurde beim Abruf auf erlaubte Formatierung reduziert (Klasse Sauber in abruf.py).
   const text = h => { const t = el("div", { class: "text" }); t.innerHTML = h; return t; };
   const wege = Object.entries(d.wege).map(([k, satz]) => el("li", {}, el("strong", {}, WEG[k]), el("br"), "„" + satz + "“"));
+  const r = d.berater, zitat = s => r.quelle ? s : "„" + s + "“";
+  const rat = [el("h3", {}, "Berater"),
+    el("p", {}, el("strong", {}, "Werden Beratungskosten bezahlt? "), BERATUNG[r.kosten || "ohne"] + "."),
+    r.kostensatz ? el("p", {}, "Bezahlt wird: " + zitat(r.kostensatz)) : null, r.neinsatz ? el("p", {}, "Nicht bezahlt wird: " + zitat(r.neinsatz)) : null,
+    el("p", {}, el("strong", {}, "Braucht der Berater eine Zulassung? "), r.zulassung ? ZULASSUNG[r.zulassung] + "." : "Nicht angegeben. Das heißt nicht, dass keine nötig ist."),
+    r.zulassungssatz ? el("p", {}, zitat(r.zulassungssatz)) : null,
+    r.quelle ? el("p", { class: "zeile" }, "Von Hand geprüft, Quelle: ", el("a", { href: r.quelle.url, target: "_blank", rel: "noopener noreferrer" }, r.quelle.titel)) : null,
+    p.ziel.includes("Unternehmen") && !["ja", "teils"].includes(r.kosten) ? el("p", { class: "zeile" }, "Tipp: Für allgemeine Unternehmensberatung gibt es ein eigenes Programm vom Bund. Es zahlt nicht für Beratung, die sich überwiegend um Fördermittel dreht. ", el("a", { href: "#p=686143100f9b" }, "Zum BAFA-Programm")) : null].filter(Boolean);
   const teil = (t, h) => h ? [el("h3", {}, t), text(h)] : [];
   const kontakt = d.kontakte.map(k => { const e = el("p", {}, el("strong", {}, k.name || "Kontakt"));
     if (k.adresse) e.append(el("br"), k.adresse);
@@ -155,6 +171,7 @@ async function detail(id) {
     el("a", { class: "offiziell", href: d.original, target: "_blank", rel: "noopener noreferrer" }, "Offizielle Seite öffnen"),
     ...(richtlinie?.open ? [richtlinie] : []),
     el("h3", {}, "Wer stellt den Antrag?"), wege.length ? el("ul", {}, ...wege) : el("p", {}, "Die Förderdatenbank nennt den Antragsweg nicht. Bitte in der Richtlinie oder bei der Förderstelle nachsehen."),
+    ...rat,
     ...teil("Was wird gefördert?", d.summary), ...teil("Fristen", d.frist), ...teil("Voraussetzungen", d.voraussetzungen), ...teil("Antragsverfahren", d.verfahren), ...teil("Unterlagen", d.unterlagen),
     ...(links.length ? [el("h3", {}, "Weiterführende Links"), el("ul", {}, ...links)] : []),
     ...(kontakt.length ? [el("h3", {}, "Kontakt"), ...kontakt] : []), ...(richtlinie && !richtlinie.open ? [richtlinie] : []));
@@ -208,8 +225,10 @@ for (const [k, [name, was]] of Object.entries({ "": ["Alle", ""], ...STUFEN })) 
 $("bald-wer").append(...Object.entries(WER).map(([k, [name]]) => el("option", { value: k }, name)));
 $("bald-wer").onchange = () => setzen({ wer: $("bald-wer").value });
 $("bald-gebiet").onchange = () => setzen({ gebiet: $("bald-gebiet").value });
+$("beratung").append(...[["", "Egal"], ["ja", "Ja, ganz oder teilweise"], ["nein", "Ausdrücklich nicht"], ["ohne", "Nicht angegeben"]].map(([k, v]) => el("option", { value: k }, v)));
+$("zulassung").append(el("option", { value: "" }, "Egal"), ...Object.entries(ZULASSUNG).map(([k, v]) => el("option", { value: k }, v)));
 let warten; $("q").oninput = () => { clearTimeout(warten); warten = setTimeout(() => setzen({ q: $("q").value }), 150); };
-for (const k of ["weg", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) $(k).onchange = () => setzen({ [k]: $(k).value });
+for (const k of ["weg", "beratung", "zulassung", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) $(k).onchange = () => setzen({ [k]: $(k).value });
 for (const k of ["bundesweit", "geschlossen"]) $(k).onchange = () => setzen({ [k]: $(k).checked ? "1" : "" });
 $("filter").onreset = e => { e.preventDefault(); setzen({ ...LEER }); };
 $("filter").onsubmit = e => e.preventDefault();

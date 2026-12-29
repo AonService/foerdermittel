@@ -292,6 +292,90 @@ def antragswege(h):
     return aus
 
 
+# ---------- Berater: Kosten und Zulassung ----------
+_BER = r"\b(?:(?!Förder|Steuer|Studien|Berufs|Rechts|Schuldner|Fördermittel|Rückkehr|Sozial|Verbraucher)\w*[Bb]eratung(?:en|sleistung(?:en)?|sdienst(?:e|en|leistung(?:en)?)?|skosten|sausgaben|shonorar\w*|stag\w*|smaßnahme\w*|smodul\w*)?|Berater(?:honorar\w*|kosten|leistung\w*)|\w*[Cc]oaching(?:s|leistung(?:en)?|maßnahme\w*)?)\b"
+_NICHT_BER = re.compile(r"(?i)beratungsgespräch|beratungsstelle|beratungsnetz|beratungsangebot|kostenfrei|kostenlos|unentgeltlich|beraten lassen|wenden Sie sich|wenden sich|flüchtl|integration|vulnerab|antidiskrimin|opfer|schüler|ratsuchend|ehrenamt|verbraucher|vor (?:der )?Antragstellung|persönliche Beratung|KMU-Beihilfe|Beratungsdienste gemäß|lotsendienst|nach Beratung|Beratung durch die|obliegt|voraussetzung für die förderung|^\W*ob |doppelfinanzierung|medizin|rückkehr|supervision|behandlung|ministerium vorgelegt|mit der aufgabe|für familien|langzeitarbeits|deren haupttätigkeit|in Rechtssachen|überschreiten|sofern keine|ausgenommen sind|öffentliche verwaltungen erbracht|NACE|Schulungsträger|frauenbeauftragte")
+# Bloßes Wort "Beratung" reicht nicht: Es muss um bezahlte Beratung für den Geförderten gehen
+_BEZAHLT = re.compile(r"(?i)extern|dritter|inanspruchnahme|honorar|(?:unternehmens|gründungs|betriebs|energie|innovations|transformations|potenzial|wirtschafts|organisations)beratung|beratungs(?:leistung|kosten|ausgabe|dienst|gutschein|tag|modul)|berater(?:kosten|honorar|leistung)|coaching|architekt|beratungen|durch \w*berater")
+_POS = re.compile(r"(?i)\b(?:gefördert (?:werden|wird)|fördert|förderfähig|zuwendungsfähig|unterstützt|bezuschusst|förderung (?:für|von|der)|gegenstand der förderung|zuschuss (?:für|zu)|erhalten .{0,40}(?:für|zu))")
+_NEG = re.compile(r"(?i)\bnicht (?:\w+ ){0,3}(?:gefördert|förderfähig|zuwendungsfähig|bezuschusst|förderungsfähig|berücksichtig)|(?:nicht|kein\w*) (?:\w+ ){0,3}gegenstand|von der förderung ausgeschlossen|ausgeschlossen (?:ist|sind|von)|keine (?:förderung|zuwendung)|nicht[- ](?:zuwendungsfähig|förderfähig)")
+_FACH = r"(?:(?!Steuer|Rechts|Anlage|Studien)\w*[Bb]erater(?:in|innen|n|s)?\b|\w*[Bb]eratungs(?:unternehmen|kr[aä]ft\w*|anbieter\w*|person\w*|büro\w*|stelle\w*)|\w*[Cc]oach(?:es|s|in|innen)?\b|(?:\w*[Ee]nergie\w*-)?\w*[Ee]xpert(?:e|en|in|innen)\b|[Ss]achverständige\w*)"
+_ZU = r"(?:zertifiziert\w*|akkreditiert\w*|zugelassen\w*|gelistet\w*|autorisiert\w*|(?<!allgemein )anerkannt(?:e|en|er)?\b(?! werden| wird| Veröff)|registriert\w*|[Ee]xpertenliste|Beraterbörse|Beraterpool|Beraterliste|Zertifikat\w*|Zulassung|Akkreditierung)"
+_QU = r"(?:qualifiziert\w*|Qualifikation\w*|Qualifizierung\w*|Berufserfahrung|beruflich\w* Erfahrung\w*|fachlich geeignet\w*|Sachkunde|Fachkunde)"
+_PFLICHT = r"(?:müssen|muss|dürfen nur|darf nur|ist (?:durch|von)|sind (?:durch|von)|durch|von|nur|ausschließlich|einzubinden|voraus|verfügen|nachweisen|nachzuweisen)"
+_NICHT_FACH = re.compile(r"(?i)jury|gremium|beirat|ihm gehören|weltweit|wirtschaftsprüf|steuerberater|wissenschaftliche exper|versicherungsunternehmen|unabhängige exper|schäden|gutachterausschuss|filmf|zur beratung hinzu|bewertung der (?:anträge|skizze|vorschläge)|kommission|integrationsberat|flüchtl|objektzustand|grundstück|bautenstand|empfohlen|gutachterlichen stellungnahme|oder durch den antragsteller|wertsteigerung|langzeit|rezertifi")
+_BER_RE, _FACH_RE, _ZU_RE, _QU_RE, _PF_RE = (re.compile(x) for x in (_BER, _FACH, _ZU, _QU, _PFLICHT))
+
+
+_datei = Path(__file__).resolve().parent / "redaktion" / "berater.json"
+BERATER_GEPRUEFT = json.loads(_datei.read_text("utf-8"))["programme"] if _datei.exists() else {}
+BERATER_WORT = re.compile(r"erat|oach|xpert|achverst")
+
+
+def _ausschnitt(satz, stelle, breite=380):
+    """Kürzt lange Sätze rund um die Fundstelle, an Wortgrenzen."""
+    satz = satz.strip()
+    if len(satz) <= breite:
+        return satz
+    a = max(0, min(stelle - breite // 2, len(satz) - breite))
+    x = satz[a:a + breite]
+    return ("… " + x.split(" ", 1)[1] if a else x).rsplit(" ", 1)[0] + (" …" if a + breite < len(satz) else "")
+
+
+def _saetze(html_text):
+    """Sätze und Listenpunkte; Listenpunkte bekommen ihren Einleitungssatz ("Nicht gefördert werden:") mit."""
+    x = re.sub(r"<li[^>]*>", " ¶ • ", html_text)
+    t, kopf = klartext(re.sub(r"</(?:p|li|ul|ol|h4|td|th|tr)>|<br>", " ¶ ", x)), ""
+    teile = [x for x in re.split(r"\s*¶\s*", t) if x.strip(" •")]
+    ist_punkt = [bool(re.match(r"(?:•|[-–]|[a-z]{1,2}\)|\d{1,2}\.? |\(\d+\))\s*", x)) for x in teile]
+    for nr, teil in enumerate(teile):
+        punkt = ist_punkt[nr]
+        if re.search(r"(?::|,|\bdie|\bsind|\bfür)$", teil) and BERATER_WORT.search(teil[-300:]):       # Einleitung einer Liste: Punkte anhängen
+            n = nr + 1
+            while n < len(teile) and ist_punkt[n] and len(teil) < 700:
+                teil += " " + teile[n].strip(" •-–")
+                n += 1
+        for satz in re.split(r"(?<=[a-zäöüß)“]{2})[.!?;]\s+(?=[A-ZÄÖÜ„])", teil):
+            satz = satz.strip(" •")
+            if not satz:
+                continue
+            if not BERATER_WORT.search(satz):                 # schnell weiter, nur Einleitungssatz merken
+                kopf = satz[-160:] if satz.endswith(":") else kopf if punkt else ""
+                continue
+            yield (kopf if punkt else ""), satz
+            if satz.endswith(":"):
+                kopf = satz[-160:]
+            elif not punkt:
+                kopf = ""
+
+
+def berater(h):
+    """{"kosten": "ja"|"teils"|"nein"|"", "kostensatz", "neinsatz", "zulassung": "ja"|"quali"|"", "zulassungssatz"}, je mit Beleg."""
+    ja = nein = zu = qu = ""
+    for feld in ("title", "summary", "procMethod", "regulatoryFWork", "bodyText"):
+        if feld == "title" or not re.search(r"(?i)berat|coach|expert|sachverst", h[feld]):
+            continue
+        for kopf, satz in _saetze(h[feld]):
+            m = _BER_RE.search(satz)
+            if m and not _NICHT_BER.search(satz) and _BEZAHLT.search(kopf + satz) and (not ja or not nein):
+                nah = satz[max(0, m.start() - 260):m.end() + 160]
+                voll = (kopf + " " + satz).strip()
+                if _NEG.search(nah) or _NEG.search(kopf):
+                    nein = nein or len(voll) > 50 and _ausschnitt(voll, len(voll) - len(satz) + m.start())
+                elif _POS.search(nah) or _POS.search(kopf):
+                    ja = ja or _ausschnitt(voll, len(voll) - len(satz) + m.start())
+            if (not zu) and not _NICHT_FACH.search(satz):
+                for f in _FACH_RE.finditer(satz):
+                    nah = satz[max(0, f.start() - 110):f.end() + 130]
+                    if _PF_RE.search(nah) and _ZU_RE.search(nah):
+                        zu = _ausschnitt(satz, f.start())
+                        break
+                    if not qu and _PF_RE.search(nah) and _QU_RE.search(nah) and "xpert" not in f[0]:
+                        qu = _ausschnitt(satz, f.start())
+    return {"kosten": "teils" if ja and nein else "ja" if ja else "nein" if nein else "", "kostensatz": ja, "neinsatz": nein or "",
+            "zulassung": "ja" if zu else "quali" if qu else "", "zulassungssatz": zu or qu}
+
+
 def kern(h):
     """Ohne Kurzbeschreibung: Text ab der Überschrift nehmen, die den Inhalt nennt, statt der Rechtsgrundlage."""
     m = re.search(r"<h4>[^<]*(?:Ziel und Gegenstand|Gegenstand der Förderung|Förderziel|Zuwendungszweck)[^<]*</h4>(.+)", h, re.S)
@@ -315,6 +399,8 @@ def programm_bauen(pf, P, links, kontakte, adressen):
     ext = [links[x] for x in dict.fromkeys(ziele(P.get("cl2CustServices"))) if x in links and links[x]["url"]]
     kon = [k for k in (kontakt_bauen(x, kontakte, adressen, links) for x in dict.fromkeys(ziele(P.get("cl2Contacts")))) if k]
     wege = antragswege(h)
+    kennung = hashlib.sha1(pf.encode()).hexdigest()[:12]
+    rat = {**berater(h), **BERATER_GEPRUEFT.get(kennung, {})}       # von Hand geprüfte Angaben gehen vor
     # Prüfsummen auf Rohdaten: Änderungen an diesem Programm erzeugen so keine falschen "geändert"-Meldungen
     H = lambda s: hashlib.sha256(s.encode()).hexdigest()[:16]
     summen = {TEXTFELDER[n]: H(roh(P.get(n))) for n in TEXTFELDER}
@@ -326,16 +412,16 @@ def programm_bauen(pf, P, links, kontakte, adressen):
     if not t["teaserText"] and not t["summary"] and re.match(r"(Rechtsgrundlage|Richtlinie|Bekanntmachung)", kurz):
         kurz = "Die Förderdatenbank liefert hier keine Beschreibung. Einzelheiten stehen in der verlinkten Richtlinie."
     return {
-        "id": hashlib.sha1(pf.encode()).hexdigest()[:12],
+        "id": kennung,
         "titel": t["title"] or pf.rsplit("/", 1)[1], "kurz": kurz[:320].rsplit(" ", 1)[0] + " …" if len(kurz) > 320 else kurz,
         "gebiet": list(dict.fromkeys(werte("Foerdergebiet", GEBIETE))), "ziel": zg, "thema": werte("Foerderbereich", THEMEN),
         "art": werte("Foerderart", ARTEN), "groesse": werte("Unternehmensgroesse", GROESSEN), "geber": geber,
-        "weg": list(wege),
+        "weg": list(wege), "beratung": rat["kosten"], "zulassung": rat["zulassung"],
         "phase": phasen(kat.get("Foerderberechtigte", set()), kat.get("Unternehmensalter", set())),
         "status": status_aus(t["header"]), "hinweis": t["header"], "frist": frist[:400], "fristdaten": daten_im_text(frist),
         "datum": roh(P.get("dateOfIssue"))[:10],
         "suche": " ".join((roh(P.get("keywords")), t["teaserText"], t["summary"] or t["bodyText"][:2500], " ".join(k.get("name", "") for k in kon))),
-        "detail": {"wege": wege, "summary": h["summary"], "voraussetzungen": h["regulatoryFWork"], "frist": h["procInfluence"],
+        "detail": {"wege": wege, "berater": rat, "summary": h["summary"], "voraussetzungen": h["regulatoryFWork"], "frist": h["procInfluence"],
                    "verfahren": h["procMethod"], "unterlagen": h["competenceDescr"], "richtlinie": h["bodyText"],
                    "links": ext, "kontakte": kon, "original": "https://www.foerderdatenbank.de" + pf.replace("/BMWI", "", 1) + ".html"},
         "summen": summen,

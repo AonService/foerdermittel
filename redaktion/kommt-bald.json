@@ -25,7 +25,7 @@
     "jung",
     "alt"
    ],
-   "betrag": "",
+   "betrag": "80 % bis 2.800 € in den neuen, 50 % bis 1.750 € in den alten Bundesländern",
    "kurz": "Zuschuss für Unternehmensberatung, verlängert bis 31. Dezember 2028. Höchstens zwei Beratungen pro Jahr und fünf insgesamt.",
    "achtung": "Anträge gehen nur noch über ELSTER oder BundID. Den Zugang am besten vorher einrichten. Erst nach dem Schreiben des BAFA mit der Beratung beginnen.",
    "quellen": [
@@ -33,8 +33,17 @@
      "titel": "BAFA",
      "url": "https://www.bafa.de/DE/Wirtschaft/Beratung_Finanzierung/Unternehmensberatung/unternehmensberatung_node.html",
      "amtlich": true
+    },
+    {
+     "titel": "BAFA, Richtlinie vom 15.10.2026",
+     "url": "https://www.bafa.de/SharedDocs/Downloads/DE/Wirtschaft/unb_foerderrichtlinie_kmu_261015.pdf?__blob=publicationFile&v=2",
+     "amtlich": true
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Neue Bundesländer (mit Regionen Lüneburg und Trier, ohne Berlin und Region Leipzig): 80 %, höchstens 2.800 €. Alte Bundesländer (mit Berlin und Region Leipzig): 50 %, höchstens 1.750 €. Nicht bezahlt wird Beratung, die sich überwiegend um Fördermittel, Recht oder Steuern dreht.",
+   "zulassung": "ja",
+   "zulassung_text": "Der Berater muss beim BAFA registriert sein, mehr als 50 % seines Umsatzes mit Unternehmensberatung machen und ein Qualitätszertifikat oder ein eigenes Qualitätshandbuch vorlegen."
   },
   {
    "id": "f1a4447110f3",
@@ -60,7 +69,11 @@
      "url": "https://www.bab-bremen.de/de/page/programm/digitaler-mittelstand",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "2296037cd826",
@@ -77,7 +90,7 @@
     "jung",
     "alt"
    ],
-   "betrag": "",
+   "betrag": "Bis zu 50 %, höchstens 7.500 € (Standard) oder 30.000 € (Plus)",
    "kurz": "Digitalisierungszuschuss für kleine Unternehmen der gewerblichen Wirtschaft. Das Programm läuft bis 31. Dezember 2027.",
    "achtung": "Jeden Monat gibt es nur ein begrenztes Kontingent. Den Antrag muss das Unternehmen selbst über das ELSTER-Unternehmenskonto stellen, Berater dürfen das nicht übernehmen.",
    "quellen": [
@@ -86,7 +99,11 @@
      "url": "https://www.digitalbonus.bayern/antragstellung/",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Beratung und Schulung zur neuen Lösung, bis zu 50 %. Beratung ohne Umsetzung wird nicht bezahlt.",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "2d888ec2ac46",
@@ -117,7 +134,11 @@
      "url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/foerderprogramm-umweltschutz-und-sicherheit-2027-antragsstart-am-12-januar-3966914",
      "amtlich": false
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "7c4222a53906",
@@ -143,7 +164,11 @@
      "url": "https://www.nbank.de/F%C3%B6rderprogramme/Fokusthemen/Start-up-F%C3%B6rderung/DurchSTARTer-Preis-2027.html",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "c4ffab075ffa",
@@ -173,7 +198,11 @@
      "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Kostenloses Coaching über die EU. Zur Bezahlung eigener Berater steht dort nichts.",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "08b6aa4c07cd",
@@ -199,7 +228,11 @@
      "url": "https://www.ihk.de/dresden/servicenavigation/presse-publikationen/meldungen/foerderprogramm-regionales-wachstum-lausitz-2027-7273628",
      "amtlich": false
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "99ae0a748d51",
@@ -223,7 +256,11 @@
      "url": "https://www.in.nrw/massnahmen/start-up-transfer-nrw",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Ein Coaching, das das Projekt begleitet, ist Pflicht und wird gefördert.",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "28fd4bda450b",
@@ -248,7 +285,11 @@
      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Fachplanung und Baubegleitung durch Energieeffizienz-Experten zählen zu den förderfähigen Kosten der Heizung.",
+   "zulassung": "ja",
+   "zulassung_text": "Vor dem Antrag braucht man einen Energieeffizienz-Experten aus der Expertenliste des Bundes oder ein Fachunternehmen."
   },
   {
    "id": "31b8ecf8df2c",
@@ -274,7 +315,11 @@
      "url": "https://www.aufbaubank.de/foerderprogramme/foerderung-der-nachhaltigen-mobilitaet",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "ja",
+   "beratung_text": "Studien und Beratung haben eine eigene Förderung: bis zu 60 %, höchstens 100.000 €, laufend beantragbar.",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "15fb1287b8ed",
@@ -300,7 +345,11 @@
      "url": "https://danmarksinnovationsfond.dk/en/calls/preannouncement-eurostars-3-call-12/",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Unteraufträge sind in begrenztem Umfang möglich.",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "7222b076d42a",
@@ -327,7 +376,11 @@
      "url": "https://www.foerderinfo.bund.de/foerderinfo/de/foerderung/bund/kmu/kmu-innovativ/kmu-innovativ_node.html",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "87cc152504e4",
@@ -350,7 +403,11 @@
      "url": "https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/hoffmeister-kraut-fordert-vorrang-fuer-die-wirtschaft-in-stuttgart-berlin-und-bruessel-1",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "4c91746d6f94",
@@ -374,7 +431,11 @@
      "url": "https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/hoffmeister-kraut-fordert-vorrang-fuer-die-wirtschaft-in-stuttgart-berlin-und-bruessel-1",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "8c91d0156600",
@@ -398,7 +459,11 @@
      "url": "https://www.ptj.de/foerdermoeglichkeiten/lis-e-lkw",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "a0c55a216035",
@@ -427,7 +492,11 @@
      "url": "https://silicon-saxony.de/zim-ab-2027-was-unternehmen-jetzt-vorbereiten-koennen/",
      "amtlich": false
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Bisher: Beratung zu Produktdesign und Vermarktung als Teil der Markteinführung, 50 %. Ob das so bleibt, ist offen.",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "e185eb72335c",
@@ -451,7 +520,11 @@
      "url": "https://www.isb.rlp.de/wirtschaft/gruenden-nachfolgen.html",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "e9953e2d7532",
@@ -476,7 +549,11 @@
      "url": "https://www.nrwbank.de/de/gruender/",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "73443779e805",
@@ -505,7 +582,11 @@
      "url": "https://exist.de/en/programm/women/antragsstellung/",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Voraussichtlich gibt es Geld für Coachings. Die neue Richtlinie fehlt noch.",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "1c1ffb61f3db",
@@ -529,7 +610,11 @@
      "url": "https://www.prh.fi/en/presentation_and_duties/information_and_services/ipr_information_for_smes/sme_fund_-_grant_programme_for_smes.html",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "teils",
+   "beratung_text": "Nur bestimmte Leistungen rund um Marken, Designs und Patente, keine allgemeine Beratung.",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "206e175e6c65",
@@ -551,7 +636,11 @@
      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "dcb13672328c",
@@ -575,7 +664,11 @@
      "url": "https://www.bundesregierung.de/breg-de/aktuelles/aufstiegs-bafoeg-reform-2026-1674632",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "fd49c5caf51a",
@@ -602,7 +695,11 @@
      "url": "https://www.ad-hoc-news.de/politik/eigenheimfoerderung-hubertz-plant-zwei-programme-ab-sommer-2027/70708112",
      "amtlich": false
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "b77f7caf75c6",
@@ -630,7 +727,11 @@
      "url": "https://mweke.brandenburg.de/de/fischer-brandenburg-braucht-ein-starkes-handwerk/brandenburg_06.c.845565.de",
      "amtlich": true
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
   },
   {
    "id": "86e53d3e6f74",
@@ -654,7 +755,42 @@
      "url": "https://www.landberatung.de/existenzgruendungsprogramm-fuer-junglandwirte-wird-2027-fortgesetzt/",
      "amtlich": false
     }
-   ]
+   ],
+   "beratung": "",
+   "beratung_text": "",
+   "zulassung": "",
+   "zulassung_text": ""
+  },
+  {
+   "id": "6e4f869e298e",
+   "titel": "Energieberatung für Gebäude: neue Richtlinie",
+   "stufe": "bestaetigt",
+   "art": "Änderung",
+   "wann": "Ab 1. Januar 2027",
+   "termine": [
+    "2027-01-01"
+   ],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "privat",
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "50 % des Honorars: Wohnhaus bis 650 € oder 850 €, andere Gebäude bis 4.000 €",
+   "kurz": "Die Förderung der Energieberatung für Wohnhäuser und für andere Gebäude kommt in eine gemeinsame Richtlinie.",
+   "achtung": "Mit der Beratung darf man grundsätzlich erst nach der Bewilligung beginnen.",
+   "quellen": [
+    {
+     "titel": "BAFA",
+     "url": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_EBWN/EBWN_Ueberblick/EBWN_Ueberblick_node.html",
+     "amtlich": true
+    }
+   ],
+   "beratung": "ja",
+   "beratung_text": "Das ist der Zweck des Programms: Der Staat zahlt die Hälfte des Beratungshonorars.",
+   "zulassung": "",
+   "zulassung_text": "Die geprüften Seiten nennen keine ausdrückliche Pflicht. Sie verweisen auf die Expertensuche des Bundes, bitte vorher beim BAFA fragen."
   }
  ]
 }

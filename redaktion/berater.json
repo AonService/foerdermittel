@@ -1,0 +1,76 @@
+{
+ "stand": "2026-12-29",
+ "programme": {
+  "686143100f9b": {
+   "kosten": "teils",
+   "kostensatz": "Neue Bundesländer (mit Regionen Lüneburg und Trier, ohne Berlin und Region Leipzig): 80 %, höchstens 2.800 €. Alte Bundesländer (mit Berlin und Region Leipzig): 50 %, höchstens 1.750 €.",
+   "neinsatz": "Beratungen, die überwiegend das Thema Fördermittel, Rechts- und Versicherungsfragen oder Steuern zum Inhalt haben.",
+   "zulassung": "ja",
+   "zulassungssatz": "Der Berater muss beim BAFA registriert sein, mehr als 50 % seines Umsatzes mit Unternehmensberatung machen und ein Qualitätszertifikat oder ein eigenes Qualitätshandbuch vorlegen.",
+   "quelle": {
+    "titel": "BAFA, Richtlinie vom 15.10.2026",
+    "url": "https://www.bafa.de/SharedDocs/Downloads/DE/Wirtschaft/unb_foerderrichtlinie_kmu_261015.pdf?__blob=publicationFile&v=2"
+   }
+  },
+  "a93023b39b02": {
+   "kosten": "teils",
+   "kostensatz": "Fachplanung und Baubegleitung durch Energieeffizienz-Experten zählen zu den förderfähigen Kosten der Heizung.",
+   "neinsatz": "",
+   "zulassung": "ja",
+   "zulassungssatz": "Vor dem Antrag braucht man einen Energieeffizienz-Experten aus der Expertenliste des Bundes oder ein Fachunternehmen.",
+   "quelle": {
+    "titel": "KfW 458",
+    "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+   }
+  },
+  "9429bf51e3ff": {
+   "kosten": "teils",
+   "kostensatz": "Beratung und Schulung zur neuen digitalen Lösung, mit bis zu 50 %.",
+   "neinsatz": "Beratung ohne Umsetzung der Lösung.",
+   "zulassung": "",
+   "zulassungssatz": "",
+   "quelle": {
+    "titel": "Digitalbonus Bayern",
+    "url": "https://www.digitalbonus.bayern/foerderprogramm/"
+   }
+  },
+  "6cb4671b43f0": {
+   "kosten": "teils",
+   "kostensatz": "Bis zu 50 % der Beratungskosten, höchstens 500 € pro Tagewerk und 20 Tagewerke in vier Jahren. Antrag vor der Beauftragung stellen.",
+   "quelle": {
+    "titel": "ISB Rheinland-Pfalz",
+    "url": "https://isb.rlp.de/foerderung/158.html"
+   },
+   "neinsatz": ""
+  },
+  "3aa77ab7e30a": {
+   "kosten": "ja",
+   "kostensatz": "50 % des Beratungshonorars, höchstens 650 € bei Ein- und Zweifamilienhäusern und 850 € ab drei Wohnungen. Ab 1. Januar 2027 gilt eine neue Richtlinie: grundsätzlich erst nach der Bewilligung beginnen.",
+   "neinsatz": "",
+   "quelle": {
+    "titel": "BAFA, Energieberatung Wohngebäude",
+    "url": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_EBWN/01_Modul_EBW/01_Modul_EBW_node.html"
+   }
+  },
+  "fc6379d57eb3": {
+   "kosten": "ja",
+   "kostensatz": "50 % des Beratungshonorars, je nach Gebäudegröße höchstens 850 € bis 4.000 €. Ab 1. Januar 2027 gilt eine neue Richtlinie.",
+   "neinsatz": "",
+   "quelle": {
+    "titel": "BAFA, Energieberatung Nichtwohngebäude",
+    "url": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_EBWN/02_Modul_EBN/02_Modul_EBN_node.html"
+   }
+  },
+  "4f2a6c558ef7": {
+   "kosten": "teils",
+   "kostensatz": "Fachplanung und Baubegleitung werden bezuschusst. Den Prozentsatz nennt die geprüfte Seite nicht.",
+   "neinsatz": "",
+   "zulassung": "ja",
+   "zulassungssatz": "Für bestimmte Maßnahmen und für Fachplanung und Baubegleitung ist ein Energieeffizienz-Experte Pflicht, bei anderen freiwillig.",
+   "quelle": {
+    "titel": "BAFA, Bundesförderung effiziente Gebäude",
+    "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Foerderprogramm_im_Ueberblick/foerderprogramm_im_ueberblick_node.html"
+   }
+  }
+ }
+}

@@ -36,3 +36,8 @@ Kennung des Browsers. Passwort und Schlüssel stehen nie im Code, sondern als ge
 
 `redaktion/kommt-bald.json` enthält von Hand recherchierte Ankündigungen (Stand steht in der Datei). Sie werden **nicht** automatisch
 aktualisiert. Stufen: `bestaetigt`, `angekuendigt`, `moeglich`. Jeder Eintrag braucht eine Quelle, `amtlich: false` kennzeichnet Presse und Dritte.
+
+## Berater: Kosten und Zulassung
+
+Auch dafür hat die Förderdatenbank kein Feld. `berater()` in `abruf.py` sucht nach klaren Sätzen und speichert sie als Beleg.
+`redaktion/berater.json` enthält von Hand an der Originalquelle geprüfte Angaben, sie gehen vor. Ohne klaren Satz: „nicht angegeben“.
