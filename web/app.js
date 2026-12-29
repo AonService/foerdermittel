@@ -1,0 +1,178 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const PRO_SEITE = 30, LEER = { wer: "", q: "", gebiet: "", bundesweit: "1", thema: "", art: "", geber: "", frist: "", geschlossen: "", sortieren: "passend", ansicht: "liste" };
+const WER = {
+  "": ["Alle"],
+  vor: ["Noch nicht gegründet", "Programme, die laut Quelle für Existenzgründer sind. Oft muss der Antrag vor der Gründung gestellt werden, bitte in den Voraussetzungen prüfen."],
+  neu: ["Neu gegründet (unter 1 Jahr)", "Oben stehen Programme speziell für Gründer und junge Firmen, danach Programme für Unternehmen jeden Alters."],
+  jung: ["1–2 Jahre am Markt", "Oben stehen Programme, die dieses Alter nennen, danach Programme für Unternehmen jeden Alters."],
+  alt: ["3 Jahre und länger", "Oben stehen Programme, die dieses Alter nennen, danach Programme für Unternehmen jeden Alters."],
+  privat: ["Privatpersonen"],
+};
+const ALTER = { 2: "Passt laut Quelle zu deiner Phase", 1: "Alter der Firma egal", 0: "Alter nicht angegeben, bitte prüfen" };
+let programme = [], aenderungen = [], f = { ...LEER }, sichtbar = PRO_SEITE, treffer = [], stempel = "";
+
+const tag = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const inTagen = n => { const d = new Date(); d.setDate(d.getDate() + n); return tag(d); };
+const datum = s => s ? s.slice(0, 10).split("-").reverse().join(".") : "";
+const falten = s => s.toLowerCase().replaceAll("ß", "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const el = (name, attr = {}, ...kinder) => {
+  const e = document.createElement(name);
+  for (const [k, v] of Object.entries(attr)) if (v != null) k === "class" ? e.className = v : e.setAttribute(k, v);
+  e.append(...kinder.filter(k => k != null)); return e;
+};
+const naechste = p => p.fristdaten.find(d => d >= tag(new Date()));
+const gesperrt = p => p.status === "zu" || p.status === "pause";
+
+function passt(p, x, woerter) {
+  if (p.entfernt || (!x.geschlossen && gesperrt(p))) return false;
+  if (x.wer === "privat" ? !p.ziel.includes("Privatpersonen") : x.wer && !(x.wer in p.phase)) return false;
+  if (x.gebiet && !p.gebiet.includes(x.gebiet) && !(x.bundesweit && p.gebiet.includes("Bundesweit"))) return false;
+  if (x.thema && !p.thema.includes(x.thema)) return false;
+  if (x.art && !p.art.includes(x.art)) return false;
+  if (x.geber && !p.geber.includes(x.geber)) return false;
+  if (x.frist) { const n = naechste(p); if (!n || n > inTagen(+x.frist)) return false; }
+  return woerter.every(w => p._s.includes(w));
+}
+function suchen() {
+  const w = falten(f.q).split(/\s+/).filter(Boolean);
+  const punkte = p => w.reduce((s, x) => s + p._t.includes(x), 0);
+  const nach = {
+    neu: (a, b) => b.datum.localeCompare(a.datum),
+    frist: (a, b) => (naechste(a) || "9").localeCompare(naechste(b) || "9"),
+    name: (a, b) => a.titel.localeCompare(b.titel, "de"),
+    passend: (a, b) => (b.phase[f.wer] ?? 0) - (a.phase[f.wer] ?? 0) || b.datum.localeCompare(a.datum),
+  }[f.sortieren] || (() => 0);
+  treffer = programme.filter(p => passt(p, f, w));
+  treffer.sort((a, b) => (f.sortieren === "passend" && w.length ? punkte(b) - punkte(a) : 0) || nach(a, b));
+}
+function marken(p) {
+  const text = { zu: "Kein Antrag mehr möglich", pause: "Derzeit kein Antrag möglich", eingeschraenkt: p.hinweis }[p.status];
+  return text ? el("span", { class: "marke stopp" }, text) : null;
+}
+function eintrag(p) {
+  const n = naechste(p);
+  return el("li", {},
+    el("h2", {}, el("a", { href: "#p=" + p.id }, p.titel)),
+    el("p", { class: "zeile" }, marken(p), [p.gebiet.join(", "), p.art.join(", "), p.ziel.join(", ")].filter(Boolean).join(" · ")),
+    f.wer in p.phase ? el("p", { class: "zeile" }, el("span", { class: "marke" + (p.phase[f.wer] ? "" : " stopp") }, ALTER[p.phase[f.wer]])) : null,
+    el("p", {}, p.kurz),
+    n ? el("p", { class: "frist" }, el("span", { class: "marke" }, "Datum im Fristtext: " + datum(n)), p.frist.length > 220 ? p.frist.slice(0, 220) + " …" : p.frist) : null);
+}
+function zeichnen() {
+  document.querySelectorAll("[data-ansicht]").forEach(b => b.dataset.ansicht === f.ansicht ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  $("ansicht-liste").hidden = f.ansicht !== "liste"; $("ansicht-aenderungen").hidden = f.ansicht !== "aenderungen";
+  document.querySelectorAll("#zielgruppen button").forEach(b => b.setAttribute("aria-pressed", b.value === f.wer));
+  $("wer-hinweis").textContent = WER[f.wer]?.[1] || ""; $("wer-hinweis").hidden = !WER[f.wer]?.[1];
+  for (const k of ["q", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) if ($(k).value !== f[k]) $(k).value = f[k];
+  for (const k of ["bundesweit", "geschlossen"]) $(k).checked = !!f[k];
+  $("bundesweit").disabled = !f.gebiet || f.gebiet === "Bundesweit";
+  suchen();
+  $("anzahl").textContent = treffer.length === 1 ? "1 Förderung" : treffer.length.toLocaleString("de") + " Förderungen";
+  $("liste").replaceChildren(...(treffer.length ? treffer.slice(0, sichtbar).map(eintrag) : [el("li", { class: "leer" }, "Keine Förderung gefunden. Nimm einen Filter weg oder suche mit einem anderen Wort.")]));
+  $("mehr").hidden = treffer.length <= sichtbar;
+}
+function zahlen() {
+  const offen = programme.filter(p => !p.entfernt && !gesperrt(p)), grenze = inTagen(-7);
+  const bald = offen.filter(p => naechste(p) && naechste(p) <= inTagen(30)).length;
+  const zaehl = art => new Set(aenderungen.filter(a => a.art === art && a.datum >= grenze).map(a => a.id)).size;
+  const kachel = (n, text, x) => { const b = el("button", { type: "button" }, el("strong", {}, n.toLocaleString("de")), el("span", {}, text)); b.onclick = () => setzen({ ...LEER, ...x }); return b; };
+  $("zahlen").replaceChildren(
+    kachel(offen.length, "Programme ohne Antragsstopp", {}),
+    kachel(bald, "mit Datum in den nächsten 30 Tagen", { frist: "30", sortieren: "frist" }),
+    kachel(zaehl("neu"), "neu in den letzten 7 Tagen", { ansicht: "aenderungen" }),
+    kachel(zaehl("geändert"), "geändert in den letzten 7 Tagen", { ansicht: "aenderungen" }));
+}
+function aenderungenZeichnen() {
+  const da = new Map(programme.map(p => [p.id, p]));
+  $("aenderungen").replaceChildren(...(aenderungen.length ? aenderungen.slice(0, 300).map(a => el("li", {},
+    el("h2", {}, da.has(a.id) ? el("a", { href: "#p=" + a.id }, a.titel) : a.titel),
+    el("p", { class: "zeile" }, el("span", { class: "marke" + (a.art === "entfernt" ? " stopp" : "") }, a.art), datum(a.datum) + (a.felder ? " · " + a.felder : ""))))
+    : [el("li", { class: "leer" }, "Noch keine Änderungen. Der heutige Stand ist die Grundlage, ab dem nächsten Abruf erscheinen hier neue, geänderte und entfernte Programme.")]));
+}
+async function detail(id) {
+  const p = programme.find(x => x.id === id); if (!p) return zu();
+  const kopf = el("div", { class: "d-leiste" }, el("span", { class: "zeile" }, p.geber.join(", ")), el("button", { type: "button" }, "Schließen"));
+  kopf.lastChild.onclick = zu;
+  const inhalt = $("detail-inhalt"), titel = el("h2", { id: "d-titel" }, p.titel);
+  inhalt.replaceChildren(kopf, titel, el("p", {}, "Wird geladen …"));
+  if (!$("detail").open) $("detail").showModal();
+  $("detail").scrollTop = 0;
+  let d;
+  try { const r = await fetch(`daten/p/${id}.json`); if (!r.ok) throw 0; d = await r.json(); }
+  catch { inhalt.lastChild.textContent = "Die Einzelheiten konnten nicht geladen werden. Bitte später noch einmal versuchen."; return; }
+  if (new URLSearchParams(location.hash.slice(1)).get("p") !== id) return;
+  const fakten = el("dl", { class: "fakten" });
+  for (const [k, v] of [["Für wen", p.ziel.join(", ")], ["Gebiet", p.gebiet.join(", ")], ["Förderart", p.art.join(", ")], ["Thema", p.thema.join(", ")],
+    ["Unternehmensgröße", p.groesse.join(", ")], ["Datum laut Quelle", datum(p.datum)], ["Geändert", datum(p.geaendert)], ["Nicht mehr im Export", datum(p.entfernt)]])
+    if (v) fakten.append(el("dt", {}, k), el("dd", {}, v));
+  // Der HTML-Text wurde beim Abruf auf erlaubte Formatierung reduziert (Klasse Sauber in abruf.py).
+  const text = h => { const t = el("div", { class: "text" }); t.innerHTML = h; return t; };
+  const teil = (t, h) => h ? [el("h3", {}, t), text(h)] : [];
+  const kontakt = d.kontakte.map(k => { const e = el("p", {}, el("strong", {}, k.name || "Kontakt"));
+    if (k.adresse) e.append(el("br"), k.adresse);
+    if (k.tel) e.append(el("br"), "Telefon: ", el("a", { href: "tel:" + k.tel.replace(/[^+\d]/g, "") }, k.tel));
+    if (k.mail) e.append(el("br"), "E-Mail: ", el("a", { href: "mailto:" + k.mail }, k.mail));
+    if (k.web) e.append(el("br"), el("a", { href: k.web, target: "_blank", rel: "noopener noreferrer" }, "Webseite")); return e; });
+  const links = d.links.map(l => el("li", {}, el("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.titel || l.url)));
+  const richtlinie = d.richtlinie ? el("details", {}, el("summary", {}, "Richtlinie und Rechtsgrundlage"), text(d.richtlinie)) : null;
+  if (richtlinie && !d.summary) richtlinie.open = true;
+  inhalt.replaceChildren(kopf, titel, ...[marken(p)].filter(Boolean), fakten,
+    el("a", { class: "offiziell", href: d.original, target: "_blank", rel: "noopener noreferrer" }, "Offizielle Seite öffnen"),
+    ...(richtlinie?.open ? [richtlinie] : []),
+    ...teil("Was wird gefördert?", d.summary), ...teil("Fristen", d.frist), ...teil("Voraussetzungen", d.voraussetzungen), ...teil("Antragsverfahren", d.verfahren), ...teil("Unterlagen", d.unterlagen),
+    ...(links.length ? [el("h3", {}, "Weiterführende Links"), el("ul", {}, ...links)] : []),
+    ...(kontakt.length ? [el("h3", {}, "Kontakt"), ...kontakt] : []), ...(richtlinie && !richtlinie.open ? [richtlinie] : []));
+}
+function adresse(p) {
+  const u = new URLSearchParams(); for (const k in LEER) if (f[k] !== LEER[k]) u.set(k, f[k]); if (p) u.set("p", p); return "#" + u;
+}
+function setzen(x) { f = { ...f, ...x }; sichtbar = PRO_SEITE; history.replaceState(null, "", adresse()); zeichnen(); }
+function zu() { if ($("detail").open) $("detail").close(); }
+function ausAdresse() {
+  const u = new URLSearchParams(location.hash.slice(1)), p = u.get("p");
+  if (p) { // nur Detail öffnen, Filter behalten
+    if ([...u.keys()].some(k => k in LEER)) for (const k in LEER) f[k] = u.get(k) ?? LEER[k];
+    zeichnen(); history.replaceState(null, "", adresse(p)); return detail(p);
+  }
+  zu(); for (const k in LEER) f[k] = u.get(k) ?? LEER[k]; sichtbar = PRO_SEITE; zeichnen();
+}
+function auswahl(id, feld) {
+  const n = {}; for (const p of programme) if (!p.entfernt) for (const x of p[feld]) n[x] = (n[x] || 0) + 1;
+  const namen = Object.keys(n).sort((a, b) => (b === "Bundesweit") - (a === "Bundesweit") || a.localeCompare(b, "de"));
+  $(id).replaceChildren(el("option", { value: "" }, "Alle"), ...namen.map(x => el("option", { value: x }, x)));
+}
+async function status() {
+  const r = await fetch("daten/status.json"); if (!r.ok) throw 0; const s = await r.json();
+  if (s.erfolg) $("stand").textContent = `Zuletzt geprüft: ${datum(s.erfolg.zeit)}, ${s.erfolg.zeit.slice(11, 16)} Uhr`;
+  const alt = s.erfolg && Date.now() - new Date(s.erfolg.zeit) > 5 * 24 * 3600e3;
+  $("warnung").hidden = !s.fehler && !alt;
+  $("warnung").textContent = s.fehler ? `Der letzte Abruf am ${datum(s.fehler.zeit)} hat nicht geklappt. Du siehst den letzten guten Stand. Grund: ${s.fehler.meldung}`
+    : "Die Daten sind älter als fünf Tage.";
+  return s.erfolg?.zeit || "";
+}
+async function laden() {
+  const neu = await status(); if (!neu) { $("stand").textContent = "Der erste Abruf läuft. Das dauert etwa eine Minute."; return; }
+  if (neu === stempel) return;
+  const [l, a] = await Promise.all(["liste", "aenderungen"].map(async n => { const r = await fetch(`daten/${n}.json`); if (!r.ok) throw 0; return r.json(); }));
+  programme = l; aenderungen = a; const erstes = !stempel; stempel = neu;
+  for (const p of programme) { p._t = falten(p.titel); p._s = falten([p.titel, p.suche, p.thema.join(" "), p.gebiet.join(" ")].join(" ")); }
+  for (const [id, feld] of [["gebiet", "gebiet"], ["thema", "thema"], ["art", "art"], ["geber", "geber"]]) auswahl(id, feld);
+  zahlen(); aenderungenZeichnen(); erstes ? ausAdresse() : zeichnen();
+}
+for (const [z, [name]] of Object.entries(WER)) {
+  const b = el("button", { type: "button", value: z }, name); b.onclick = () => setzen({ wer: z }); $("zielgruppen").append(b);
+}
+let warten; $("q").oninput = () => { clearTimeout(warten); warten = setTimeout(() => setzen({ q: $("q").value }), 150); };
+for (const k of ["gebiet", "thema", "art", "geber", "frist", "sortieren"]) $(k).onchange = () => setzen({ [k]: $(k).value });
+for (const k of ["bundesweit", "geschlossen"]) $(k).onchange = () => setzen({ [k]: $(k).checked ? "1" : "" });
+$("filter").onreset = e => { e.preventDefault(); setzen({ ...LEER }); };
+$("filter").onsubmit = e => e.preventDefault();
+$("filter-auf").onclick = () => $("filter-auf").setAttribute("aria-expanded", $("filter").classList.toggle("offen"));
+$("mehr").onclick = () => { sichtbar += PRO_SEITE; zeichnen(); };
+document.querySelectorAll("[data-ansicht]").forEach(b => b.onclick = () => setzen({ ansicht: b.dataset.ansicht }));
+$("detail").onclose = () => { if (new URLSearchParams(location.hash.slice(1)).get("p")) history.replaceState(null, "", adresse()); };
+$("detail").onclick = e => { if (e.target === $("detail")) zu(); };
+window.onhashchange = ausAdresse;
+const versuch = () => laden().catch(() => { if (!stempel) $("stand").textContent = "Noch keine Daten. Der erste Abruf dauert etwa eine Minute."; });
+versuch(); setInterval(versuch, location.hostname === "localhost" ? 60000 : 900000);

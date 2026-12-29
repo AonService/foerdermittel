@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fördermittel-Übersicht</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-innen">
+    <h1><a href="#">Fördermittel-Übersicht</a></h1>
+    <p id="stand" role="status">Daten werden geladen …</p>
+  </div>
+</header>
+<p id="warnung" class="warnung" role="alert" hidden></p>
+<main>
+  <section class="zahlen" id="zahlen" aria-label="Überblick"></section>
+  <nav class="reiter" aria-label="Ansicht">
+    <button type="button" data-ansicht="liste">Förderungen</button>
+    <button type="button" data-ansicht="aenderungen">Neu und geändert</button>
+  </nav>
+  <section id="ansicht-liste">
+    <p class="frage" id="wer-titel">Wer darf? Wähle deine Situation:</p>
+    <div class="zielgruppen" id="zielgruppen" role="group" aria-labelledby="wer-titel"></div>
+    <p class="zeile" id="wer-hinweis" hidden></p>
+    <div class="suchzeile">
+      <input type="search" id="q" placeholder="Suchen, z. B. Heizung, Digitalisierung, Meister" aria-label="Förderungen durchsuchen" autocomplete="off">
+      <button type="button" id="filter-auf" aria-expanded="false" aria-controls="filter">Filter</button>
+    </div>
+    <div class="spalten">
+      <form class="filter" id="filter">
+        <label>Bundesland<select id="gebiet"></select></label>
+        <label class="haken"><input type="checkbox" id="bundesweit" checked> Bundesweite Programme dazu</label>
+        <label>Thema<select id="thema"></select></label>
+        <label>Förderart<select id="art"></select></label>
+        <label>Fördergeber<select id="geber"></select></label>
+        <label>Datum im Fristtext<select id="frist">
+          <option value="">Egal</option><option value="30">In den nächsten 30 Tagen</option>
+          <option value="90">In den nächsten 90 Tagen</option><option value="365">In den nächsten 12 Monaten</option></select></label>
+        <label class="haken"><input type="checkbox" id="geschlossen"> Auch Programme ohne Antragsmöglichkeit</label>
+        <button type="reset" class="leise">Filter zurücksetzen</button>
+      </form>
+      <div class="ergebnis">
+        <div class="ergebnis-kopf"><p id="anzahl" role="status"></p>
+          <label class="sortieren">Sortieren <select id="sortieren"><option value="passend">Passendste zuerst</option><option value="neu">Neueste zuerst</option>
+          <option value="frist">Nächste Frist zuerst</option><option value="name">Name A–Z</option></select></label></div>
+        <ul class="liste" id="liste"></ul>
+        <button type="button" id="mehr" hidden>Mehr anzeigen</button>
+      </div>
+    </div>
+  </section>
+  <section id="ansicht-aenderungen" hidden><ul class="liste" id="aenderungen"></ul></section>
+</main>
+<footer>
+  <p>Datenquelle: <a href="https://www.foerderdatenbank.de" target="_blank" rel="noopener noreferrer">Förderdatenbank des Bundes</a>, Bundesministerium für Wirtschaft und Energie (BMWE),
+  <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Auswahl, Kürzung und Zeichenkorrektur durch diese Übersicht.</p>
+  <p>Kein Angebot des BMWE. Verbindlich sind nur die offiziellen Richtlinien. Vor einem Antrag bitte bei der Förderstelle nachfragen, ob noch Mittel verfügbar sind.</p>
+</footer>
+<dialog id="detail" aria-labelledby="d-titel"><div id="detail-inhalt"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
