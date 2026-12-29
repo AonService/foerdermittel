@@ -1,7 +1,7 @@
 // Verschlüsselt mit AES-256-GCM. Schlüssel: Umgebungsvariable DATENSCHLUESSEL (32 Byte, base64).
 //   node verschluesseln.mjs seite web dist     fertige Webseite mit verschlüsselten Daten bauen
 //   node verschluesseln.mjs zu|auf EIN AUS     einzelne Datei ver- oder entschlüsseln
-import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
@@ -26,6 +26,10 @@ else if (modus === "seite") {
   const js = join(aus, "zugang.js"), alt = "const GESCHUETZT = false;", text = readFileSync(js, "utf8");
   if (!text.includes(alt)) throw new Error("Schalter in zugang.js nicht gefunden");
   writeFileSync(js, text.replace(alt, "const GESCHUETZT = true;"));
+  // Versionskennung an CSS und JS hängen, damit Browser nie alte und neue Dateien mischen
+  const html = join(aus, "index.html");
+  writeFileSync(html, readFileSync(html, "utf8").replace(/(href|src)="([\w-]+\.(?:css|js))"/g, (_, attr, f) =>
+    `${attr}="${f}?v=${createHash("sha256").update(readFileSync(join(aus, f))).digest("hex").slice(0, 10)}"`));
   let n = 0;
   for (const ordner of ["", "p/"]) for (const f of readdirSync(join(ein, "daten", ordner))) if (f.endsWith(".json")) {
     const name = ordner + f.slice(0, -5); writeFileSync(join(aus, "daten", name + ".bin"), zu(readFileSync(join(ein, "daten", ordner, f)), name)); n++;
