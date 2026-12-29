@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const PRO_SEITE = 30, LEER = { wer: "", weg: "", q: "", gebiet: "", bundesweit: "1", thema: "", art: "", geber: "", frist: "", geschlossen: "", sortieren: "passend", ansicht: "liste" };
+const PRO_SEITE = 30, LEER = { stufe: "", wer: "", weg: "", q: "", gebiet: "", bundesweit: "1", thema: "", art: "", geber: "", frist: "", geschlossen: "", sortieren: "passend", ansicht: "liste" };
 const WER = {
   "": ["Alle"],
   vor: ["Noch nicht gegründet", "Programme, die laut Quelle für Existenzgründer sind. Oft muss der Antrag vor der Gründung gestellt werden, bitte in den Voraussetzungen prüfen."],
@@ -14,6 +14,8 @@ const WEG = {
   koordinator: "Projektkoordinator bei Verbundprojekten", ohne: "Nicht angegeben",
 };
 const ALTER = { 2: "Passt laut Quelle zu deiner Phase", 1: "Alter der Firma egal", 0: "Alter nicht angegeben, bitte prüfen" };
+const STUFEN = { bestaetigt: ["Bestätigt", "steht fest"], angekuendigt: ["Angekündigt", "geplant, kann sich ändern"], moeglich: ["Möglich", "noch unsicher"] };
+let bald = { eintraege: [], ohne_fund: [] };
 let programme = [], aenderungen = [], f = { ...LEER }, sichtbar = PRO_SEITE, treffer = [], stempel = "";
 
 const tag = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -69,7 +71,8 @@ function eintrag(p) {
 }
 function zeichnen() {
   document.querySelectorAll("[data-ansicht]").forEach(b => b.dataset.ansicht === f.ansicht ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  $("ansicht-liste").hidden = f.ansicht !== "liste"; $("ansicht-aenderungen").hidden = f.ansicht !== "aenderungen";
+  $("ansicht-liste").hidden = f.ansicht !== "liste"; $("ansicht-aenderungen").hidden = f.ansicht !== "aenderungen"; $("ansicht-bald").hidden = f.ansicht !== "bald";
+  baldZeichnen();
   document.querySelectorAll("#zielgruppen button").forEach(b => b.setAttribute("aria-pressed", b.value === f.wer));
   $("wer-hinweis").textContent = WER[f.wer]?.[1] || ""; $("wer-hinweis").hidden = !WER[f.wer]?.[1];
   for (const k of ["q", "weg", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) if ($(k).value !== f[k]) $(k).value = f[k];
@@ -80,14 +83,36 @@ function zeichnen() {
   $("liste").replaceChildren(...(treffer.length ? treffer.slice(0, sichtbar).map(eintrag) : [el("li", { class: "leer" }, "Keine Förderung gefunden. Nimm einen Filter weg oder suche mit einem anderen Wort.")]));
   $("mehr").hidden = treffer.length <= sichtbar;
 }
+const naechsterTermin = b => b.termine.find(t => t >= tag(new Date()));
+const vorbei = b => b.termine.length > 0 && !naechsterTermin(b);
+function baldZeichnen() {
+  document.querySelectorAll("#stufen button").forEach(b => b.setAttribute("aria-pressed", b.value === f.stufe));
+  $("bald-wer").value = f.wer; $("bald-gebiet").value = f.gebiet;
+  const l = bald.eintraege.filter(b => (!f.stufe || b.stufe === f.stufe) && (!f.wer || b.fuer.includes(f.wer)) && (!f.gebiet || [f.gebiet, "Bundesweit", "EU"].includes(b.gebiet)));
+  const rang = b => vorbei(b) ? "9" : naechsterTermin(b) || "8" + Object.keys(STUFEN).indexOf(b.stufe);
+  l.sort((a, b) => rang(a).localeCompare(rang(b)));
+  $("bald-anzahl").textContent = l.length === 1 ? "1 Eintrag" : l.length + " Einträge";
+  $("bald-liste").replaceChildren(...(l.length ? l.map(b => el("li", {},
+    el("h2", {}, b.titel),
+    el("p", { class: "zeile" }, el("span", { class: "marke stufe-" + b.stufe }, STUFEN[b.stufe][0]), [b.art, b.gebiet, b.fuer.map(w => WER[w][0]).join(", ")].join(" · ")),
+    el("p", { class: "termin" }, vorbei(b) ? el("span", { class: "marke stopp" }, "Termin vorbei, bitte Quelle prüfen") : null, b.wann),
+    el("p", {}, b.kurz),
+    b.betrag ? el("p", {}, el("strong", {}, "Höhe: "), b.betrag) : null,
+    el("p", {}, el("strong", {}, "Wichtig: "), b.achtung),
+    el("p", { class: "zeile" }, "Quelle: ", ...b.quellen.flatMap((q, i) => [i ? ", " : "", el("a", { href: q.url, target: "_blank", rel: "noopener noreferrer" }, q.titel), q.amtlich ? "" : " (nicht amtlich)"])),
+    Likes.knopf(b.id))) : [el("li", { class: "leer" }, "Dazu gibt es keinen Eintrag. Nimm einen Filter weg.")]));
+  const fehlt = f.gebiet && bald.ohne_fund.includes(f.gebiet) ? ` Für ${f.gebiet} selbst wurde nichts Belegtes gefunden, hier stehen nur Bund und EU.` : "";
+  $("bald-stand").textContent = bald.stand ? `Von Hand recherchiert am ${datum(bald.stand)}, wird nicht automatisch aktualisiert.${fehlt} Keine Gewähr, dass alles vollständig ist.` : "";
+}
 function zahlen() {
   const offen = programme.filter(p => !p.entfernt && !gesperrt(p)), grenze = inTagen(-7);
-  const bald = offen.filter(p => naechste(p) && naechste(p) <= inTagen(30)).length;
+  const nah = offen.filter(p => naechste(p) && naechste(p) <= inTagen(30)).length;
   const zaehl = art => new Set(aenderungen.filter(a => a.art === art && a.datum >= grenze).map(a => a.id)).size;
   const kachel = (n, text, x) => { const b = el("button", { type: "button" }, el("strong", {}, n.toLocaleString("de")), el("span", {}, text)); b.onclick = () => setzen({ ...LEER, ...x }); return b; };
   $("zahlen").replaceChildren(
     kachel(offen.length, "Programme ohne Antragsstopp", {}),
-    kachel(bald, "mit Datum in den nächsten 30 Tagen", { frist: "30", sortieren: "frist" }),
+    kachel(nah, "mit Datum in den nächsten 30 Tagen", { frist: "30", sortieren: "frist" }),
+    kachel(bald.eintraege.filter(b => !vorbei(b)).length, "kommt bald", { ansicht: "bald" }),
     kachel(zaehl("neu"), "neu in den letzten 7 Tagen", { ansicht: "aenderungen" }),
     kachel(zaehl("geändert"), "geändert in den letzten 7 Tagen", { ansicht: "aenderungen" }));
 }
@@ -164,17 +189,25 @@ async function status() {
 async function laden() {
   const neu = await status(); if (!neu) { $("stand").textContent = "Der erste Abruf läuft. Das dauert etwa eine Minute."; return; }
   if (neu === stempel) return;
-  const [l, a] = await Promise.all(["liste", "aenderungen"].map(Zugang.json));
-  programme = l; aenderungen = a; const erstes = !stempel; stempel = neu;
+  const [l, a, b] = await Promise.all(["liste", "aenderungen", "bald"].map(Zugang.json));
+  programme = l; aenderungen = a; bald = b; const erstes = !stempel;
   for (const p of programme) { p._t = falten(p.titel); p._s = falten([p.titel, p.suche, p.thema.join(" "), p.gebiet.join(" ")].join(" ")); }
   for (const [id, feld] of [["gebiet", "gebiet"], ["thema", "thema"], ["art", "art"], ["geber", "geber"]]) auswahl(id, feld);
+  $("bald-gebiet").replaceChildren(...[...$("gebiet").options].map(o => el("option", { value: o.value }, o.value ? o.textContent : "Alle")));
   zahlen(); aenderungenZeichnen(); erstes ? ausAdresse() : zeichnen();
+  stempel = neu;
 }
 for (const [z, [name]] of Object.entries(WER)) {
   const b = el("button", { type: "button", value: z }, name); b.onclick = () => setzen({ wer: z }); $("zielgruppen").append(b);
 }
 $("weg").append(el("option", { value: "" }, "Egal"), ...Object.entries(WEG).map(([k, v]) => el("option", { value: k }, v)));
 Zugang.bereit.then(() => Likes.start(() => { $("sortieren").querySelector("[value=likes]").hidden = false; if (stempel) zeichnen(); }));
+for (const [k, [name, was]] of Object.entries({ "": ["Alle", ""], ...STUFEN })) {
+  const b = el("button", { type: "button", value: k }, name, was ? el("small", {}, was) : ""); b.onclick = () => setzen({ stufe: k }); $("stufen").append(b);
+}
+$("bald-wer").append(...Object.entries(WER).map(([k, [name]]) => el("option", { value: k }, name)));
+$("bald-wer").onchange = () => setzen({ wer: $("bald-wer").value });
+$("bald-gebiet").onchange = () => setzen({ gebiet: $("bald-gebiet").value });
 let warten; $("q").oninput = () => { clearTimeout(warten); warten = setTimeout(() => setzen({ q: $("q").value }), 150); };
 for (const k of ["weg", "gebiet", "thema", "art", "geber", "frist", "sortieren"]) $(k).onchange = () => setzen({ [k]: $(k).value });
 for (const k of ["bundesweit", "geschlossen"]) $(k).onchange = () => setzen({ [k]: $(k).checked ? "1" : "" });
@@ -186,5 +219,5 @@ document.querySelectorAll("[data-ansicht]").forEach(b => b.onclick = () => setze
 $("detail").onclose = () => { if (new URLSearchParams(location.hash.slice(1)).get("p")) history.replaceState(null, "", adresse()); };
 $("detail").onclick = e => { if (e.target === $("detail")) zu(); };
 window.onhashchange = ausAdresse;
-const versuch = () => laden().catch(() => { if (!stempel) $("stand").textContent = "Noch keine Daten. Der erste Abruf dauert etwa eine Minute."; });
+const versuch = () => laden().catch(e => { console.error(e); if (!stempel) $("stand").textContent = "Noch keine Daten. Der erste Abruf dauert etwa eine Minute."; });
 Zugang.bereit.then(() => { versuch(); setInterval(versuch, location.hostname === "localhost" ? 60000 : 900000); });

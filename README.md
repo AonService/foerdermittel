@@ -31,3 +31,8 @@ Online sind alle Daten verschlüsselt (`verschluesseln.mjs`, AES-256-GCM), auch 
 `likes/` prüft das Passwort und gibt dann den Schlüssel heraus. Er speichert auch die Likes: nur Programm-Kennung und eine zufällige
 Kennung des Browsers. Passwort und Schlüssel stehen nie im Code, sondern als geheime Werte bei Cloudflare
 (`PASSWORT_HASH`, `SALZ`, `DATENSCHLUESSEL`) und GitHub (`DATENSCHLUESSEL`). Lokal mit `start.py` gibt es weder Passwort noch Likes.
+
+## Kommt bald
+
+`redaktion/kommt-bald.json` enthält von Hand recherchierte Ankündigungen (Stand steht in der Datei). Sie werden **nicht** automatisch
+aktualisiert. Stufen: `bestaetigt`, `angekuendigt`, `moeglich`. Jeder Eintrag braucht eine Quelle, `amtlich: false` kennzeichnet Presse und Dritte.

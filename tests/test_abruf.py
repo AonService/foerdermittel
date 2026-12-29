@@ -88,6 +88,17 @@ class Test(unittest.TestCase):
         self.assertEqual(W("Der Verbundkoordinator reicht die Projektskizze elektronisch ein."), {"koordinator"})
         self.assertEqual(W("Die Verpflichtungen der Bürgschaftsbank werden auf Grundlage des Gesetzes durch die Hausbank wahrgenommen."), set())
         self.assertEqual(W("Gefördert werden Maschinen.", "<p>Der Antrag ist bei der Bewilligungsbehörde einzureichen.</p>"), {"selbst"})
+    def test_kommt_bald(self):
+        d = json.loads((Path(abruf.__file__).parent / "redaktion/kommt-bald.json").read_text("utf-8")); L = d["eintraege"]
+        self.assertEqual(len({b["id"] for b in L}), len(L))
+        gebiete = set(abruf.GEBIETE.values()) | {"EU"}; dt.date.fromisoformat(d["stand"])
+        for b in L:
+            with self.subTest(b["titel"]):
+                self.assertRegex(b["id"], r"^[0-9a-f]{12}$"); self.assertIn(b["stufe"], {"bestaetigt", "angekuendigt", "moeglich"})
+                self.assertIn(b["gebiet"], gebiete); self.assertTrue(b["fuer"] and set(b["fuer"]) <= set(abruf.PHASEN) | {"privat"})
+                self.assertEqual(b["termine"], sorted(dt.date.fromisoformat(t).isoformat() for t in b["termine"]))
+                self.assertTrue(all(b[k] for k in ("titel", "wann", "kurz", "achtung")) and b["quellen"])
+                self.assertTrue(all(abruf.sichere_url(q["url"]) for q in b["quellen"]))
     def test_zeitplan(self):
         E, f = {"erfolg": {"zeit": "2027-01-04T15:03:00"}}, start.faellig
         self.assertTrue(f({}, dt.datetime(2027, 1, 5, 9)))

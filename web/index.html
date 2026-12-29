@@ -31,6 +31,7 @@
   <section class="zahlen" id="zahlen" aria-label="Überblick"></section>
   <nav class="reiter" aria-label="Ansicht">
     <button type="button" data-ansicht="liste">Förderungen</button>
+    <button type="button" data-ansicht="bald">Kommt bald</button>
     <button type="button" data-ansicht="aenderungen">Neu und geändert</button>
   </nav>
   <section id="ansicht-liste">
@@ -63,6 +64,17 @@
         <button type="button" id="mehr" hidden>Mehr anzeigen</button>
       </div>
     </div>
+  </section>
+  <section id="ansicht-bald" hidden>
+    <p class="frage" id="bald-titel">Wie sicher ist es?</p>
+    <div class="zielgruppen" id="stufen" role="group" aria-labelledby="bald-titel"></div>
+    <div class="bald-filter">
+      <label>Für wen<select id="bald-wer"></select></label>
+      <label>Bundesland<select id="bald-gebiet"></select></label>
+    </div>
+    <p class="zeile" id="bald-anzahl" role="status"></p>
+    <ul class="liste" id="bald-liste"></ul>
+    <p class="zeile" id="bald-stand"></p>
   </section>
   <section id="ansicht-aenderungen" hidden><ul class="liste" id="aenderungen"></ul></section>
 </main>

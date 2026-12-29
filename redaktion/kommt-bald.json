@@ -1,0 +1,660 @@
+{
+ "stand": "2026-12-29",
+ "ohne_fund": [
+  "Berlin",
+  "Hamburg",
+  "Hessen",
+  "Mecklenburg-Vorpommern",
+  "Saarland",
+  "Sachsen-Anhalt",
+  "Schleswig-Holstein"
+ ],
+ "eintraege": [
+  {
+   "id": "528d5d4fdffa",
+   "titel": "BAFA-Beratungsförderung: neue Regeln",
+   "stufe": "bestaetigt",
+   "art": "Änderung",
+   "wann": "Ab 1. Januar 2027",
+   "termine": [
+    "2027-01-01"
+   ],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "",
+   "kurz": "Zuschuss für Unternehmensberatung, verlängert bis 31. Dezember 2028. Höchstens zwei Beratungen pro Jahr und fünf insgesamt.",
+   "achtung": "Anträge gehen nur noch über ELSTER oder BundID. Den Zugang am besten vorher einrichten. Erst nach dem Schreiben des BAFA mit der Beratung beginnen.",
+   "quellen": [
+    {
+     "titel": "BAFA",
+     "url": "https://www.bafa.de/DE/Wirtschaft/Beratung_Finanzierung/Unternehmensberatung/unternehmensberatung_node.html",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "f1a4447110f3",
+   "titel": "Digitaler Mittelstand KI (Bremen)",
+   "stufe": "bestaetigt",
+   "art": "Öffnet wieder",
+   "wann": "Ab 4. Januar 2027",
+   "termine": [
+    "2027-01-04"
+   ],
+   "gebiet": "Bremen",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "40 % für kleine und 30 % für mittlere Unternehmen, höchstens 17.000 €",
+   "kurz": "Zuschuss für digitale und KI-gestützte Arbeitsabläufe und für IT-Sicherheit. Auch für Soloselbstständige im Haupterwerb.",
+   "achtung": "Firmen unter 12 Monaten bekommen höchstens 5.000 €. Standard-Hardware und Standard-Software werden nicht gefördert. Erst nach der Genehmigung beginnen.",
+   "quellen": [
+    {
+     "titel": "BAB Bremen",
+     "url": "https://www.bab-bremen.de/de/page/programm/digitaler-mittelstand",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "2296037cd826",
+   "titel": "Digitalbonus Bayern: neues Kontingent",
+   "stufe": "bestaetigt",
+   "art": "Öffnet wieder",
+   "wann": "Ab 11. Januar 2027, 10:00 Uhr",
+   "termine": [
+    "2027-01-11"
+   ],
+   "gebiet": "Bayern",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "",
+   "kurz": "Digitalisierungszuschuss für kleine Unternehmen der gewerblichen Wirtschaft. Das Programm läuft bis 31. Dezember 2027.",
+   "achtung": "Jeden Monat gibt es nur ein begrenztes Kontingent. Den Antrag muss das Unternehmen selbst über das ELSTER-Unternehmenskonto stellen, Berater dürfen das nicht übernehmen.",
+   "quellen": [
+    {
+     "titel": "Digitalbonus Bayern",
+     "url": "https://www.digitalbonus.bayern/antragstellung/",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "2d888ec2ac46",
+   "titel": "Umweltschutz und Sicherheit 2027 (Lkw)",
+   "stufe": "bestaetigt",
+   "art": "Öffnet wieder",
+   "wann": "Ab 12. Januar 2027, 9:00 Uhr",
+   "termine": [
+    "2027-01-12"
+   ],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "",
+   "kurz": "Förderung für Unternehmen mit Lkw ab 3,5 Tonnen, früher „De-minimis“. Neu ist das zweistufige Verfahren: zuerst ein Ticket ziehen, dann den Antrag stellen.",
+   "achtung": "Das Ticketsystem schließt, sobald das Geld verplant ist. Am besten gleich um 9 Uhr bereit sein.",
+   "quellen": [
+    {
+     "titel": "BALM",
+     "url": "https://www.balm.bund.de/DE/Themen/Foerderprogramme/Gueterkraftverkehr/Deminimis/Umweltschutz_und_Sicherheit_2027/umweltschutz_und_sicherheit_node.html",
+     "amtlich": true
+    },
+    {
+     "titel": "VerkehrsRundschau, 22.12.2026",
+     "url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/foerderprogramm-umweltschutz-und-sicherheit-2027-antragsstart-am-12-januar-3966914",
+     "amtlich": false
+    }
+   ]
+  },
+  {
+   "id": "7c4222a53906",
+   "titel": "DurchSTARTer-Preis 2027 (Niedersachsen)",
+   "stufe": "bestaetigt",
+   "art": "Frist",
+   "wann": "Bewerbung bis 20. Januar 2027",
+   "termine": [
+    "2027-01-20"
+   ],
+   "gebiet": "Niedersachsen",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "10.000 €, 5.000 € und 3.000 € je Kategorie",
+   "kurz": "Preis für Start-ups aus Niedersachsen, die seit Januar 2022 gegründet wurden und im Handelsregister stehen.",
+   "achtung": "Das ist ein Wettbewerb, kein Zuschuss mit Anspruch.",
+   "quellen": [
+    {
+     "titel": "NBank",
+     "url": "https://www.nbank.de/F%C3%B6rderprogramme/Fokusthemen/Start-up-F%C3%B6rderung/DurchSTARTer-Preis-2027.html",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "c4ffab075ffa",
+   "titel": "EIC Accelerator 2027 (EU)",
+   "stufe": "bestaetigt",
+   "art": "Frist",
+   "wann": "20. Januar, 17. März, 1. September und 4. November 2027",
+   "termine": [
+    "2027-01-20",
+    "2027-03-17",
+    "2027-09-01",
+    "2027-11-04"
+   ],
+   "gebiet": "EU",
+   "fuer": [
+    "vor",
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "Zuschuss bis 2,5 Mio. €, dazu Beteiligung bis 10 Mio. €",
+   "kurz": "Für Start-ups und kleine und mittlere Unternehmen mit sehr innovativer Technik. Auch Personen, die erst gründen wollen, dürfen sich bewerben.",
+   "achtung": "Vor dem Vollantrag ist ein Kurzantrag nötig, den man jederzeit einreichen kann.",
+   "quellen": [
+    {
+     "titel": "Europäischer Innovationsrat",
+     "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "08b6aa4c07cd",
+   "titel": "Regionales Wachstum in der Lausitz (Sachsen)",
+   "stufe": "bestaetigt",
+   "art": "Öffnet wieder",
+   "wann": "Ab 27. Januar 2027",
+   "termine": [
+    "2027-01-27"
+   ],
+   "gebiet": "Sachsen",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "Höchstens 40 % der förderfähigen Kosten",
+   "kurz": "Investitionszuschuss für kleine und mittlere Unternehmen in den Landkreisen Bautzen und Görlitz. Antrag bei der SAB.",
+   "achtung": "Die 15 Mio. € müssen noch von der EU-Kommission genehmigt werden. Ein Antrag ist vorher möglich, eine Zusage noch nicht.",
+   "quellen": [
+    {
+     "titel": "IHK Dresden, 21.12.2026",
+     "url": "https://www.ihk.de/dresden/servicenavigation/presse-publikationen/meldungen/foerderprogramm-regionales-wachstum-lausitz-2027-7273628",
+     "amtlich": false
+    }
+   ]
+  },
+  {
+   "id": "99ae0a748d51",
+   "titel": "Start-up Transfer.NRW: 9. Runde",
+   "stufe": "bestaetigt",
+   "art": "Frist",
+   "wann": "Bis 31. Januar 2027, 16:00 Uhr",
+   "termine": [
+    "2027-01-31"
+   ],
+   "gebiet": "Nordrhein-Westfalen",
+   "fuer": [
+    "vor"
+   ],
+   "betrag": "Höchstens 270.000 € je Vorhaben, bis 18 Monate",
+   "kurz": "Für Gründungsinteressierte aus Hochschulen und Forschungseinrichtungen in NRW.",
+   "achtung": "Mindestens 10 % Eigenanteil. Einreichung über EFRE.NRW.Online.",
+   "quellen": [
+    {
+     "titel": "Innovationsförderagentur NRW",
+     "url": "https://www.in.nrw/massnahmen/start-up-transfer-nrw",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "28fd4bda450b",
+   "titel": "KfW-Heizungsförderung sinkt",
+   "stufe": "bestaetigt",
+   "art": "Änderung",
+   "wann": "Ab 1. Februar 2027, dann jedes halbe Jahr",
+   "termine": [
+    "2027-02-01",
+    "2027-08-01"
+   ],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "privat"
+   ],
+   "betrag": "Bonus für schnellen Tausch: 16 % werden 12 %. Höchstkosten: 28.000 € werden 27.250 €",
+   "kurz": "Der Zuschuss für den Heizungstausch im eigenen Haus wird schrittweise kleiner. Die Grundförderung von 30 % bleibt.",
+   "achtung": "Wer ohnehin tauschen will, bekommt mit einem Antrag vor dem 1. Februar 2027 mehr.",
+   "quellen": [
+    {
+     "titel": "KfW 458",
+     "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "31b8ecf8df2c",
+   "titel": "Ladestationen für Unternehmen (Thüringen)",
+   "stufe": "bestaetigt",
+   "art": "Frist",
+   "wann": "Bis 1. März 2027",
+   "termine": [
+    "2027-03-01"
+   ],
+   "gebiet": "Thüringen",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "40 % bis 70 % je nach Größe der Firma, höchstens 2 Mio. €",
+   "kurz": "Wettbewerb für Ladeinfrastruktur, unter anderem für Nutzfahrzeuge. Für Vorhaben über 200.000 €.",
+   "achtung": "Der Wettbewerbsbeitrag ist noch kein Förderantrag. Nur solange EU-Mittel verfügbar sind.",
+   "quellen": [
+    {
+     "titel": "Thüringer Aufbaubank",
+     "url": "https://www.aufbaubank.de/foerderprogramme/foerderung-der-nachhaltigen-mobilitaet",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "15fb1287b8ed",
+   "titel": "Eurostars: Runde 12",
+   "stufe": "bestaetigt",
+   "art": "Frist",
+   "wann": "Bis 4. März 2027, 14:00 Uhr",
+   "termine": [
+    "2027-03-04"
+   ],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "Für Unternehmen in Deutschland bis zu 50 % der Kosten",
+   "kurz": "Forschungsprojekte von kleinen und mittleren Unternehmen zusammen mit Partnern aus anderen Ländern. Die Runde ist seit 17. Dezember 2026 offen.",
+   "achtung": "Mindestens zwei Partner aus zwei Ländern. Den Termin nennt die dänische Förderstelle, die deutsche Seite nannte noch keine Daten.",
+   "quellen": [
+    {
+     "titel": "Innovationsfonden Dänemark",
+     "url": "https://danmarksinnovationsfond.dk/en/calls/preannouncement-eurostars-3-call-12/",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "7222b076d42a",
+   "titel": "KMU-innovativ: Stichtag für Projektskizzen",
+   "stufe": "bestaetigt",
+   "art": "Frist",
+   "wann": "15. April und 15. Oktober 2027",
+   "termine": [
+    "2027-04-15",
+    "2027-10-15"
+   ],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "",
+   "kurz": "Forschungsförderung für kleine und mittlere Unternehmen, zum Beispiel Medizintechnik, Ressourcen und Kreislaufwirtschaft oder Energieeffizienz und Klimaschutz.",
+   "achtung": "Beim Thema „Zukunft der Wertschöpfung“ fallen beide Termine aus. Manche Themen enden im Frühjahr oder Sommer 2027, bitte vorher beim Projektträger fragen.",
+   "quellen": [
+    {
+     "titel": "Förderberatung des Bundes",
+     "url": "https://www.foerderinfo.bund.de/foerderinfo/de/foerderung/bund/kmu/kmu-innovativ/kmu-innovativ_node.html",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "87cc152504e4",
+   "titel": "Meisterprämie Baden-Württemberg wird verdoppelt",
+   "stufe": "bestaetigt",
+   "art": "Änderung",
+   "wann": "Im Laufe des Jahres 2027",
+   "termine": [],
+   "gebiet": "Baden-Württemberg",
+   "fuer": [
+    "vor",
+    "privat"
+   ],
+   "betrag": "3.000 € statt 1.500 €",
+   "kurz": "Prämie für die bestandene Meisterprüfung. Der Landtag hat den Haushalt dafür am 16. Dezember 2026 beschlossen.",
+   "achtung": "Der genaue Starttag steht noch nicht fest.",
+   "quellen": [
+    {
+     "titel": "Land Baden-Württemberg, 16.12.2026",
+     "url": "https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/hoffmeister-kraut-fordert-vorrang-fuer-die-wirtschaft-in-stuttgart-berlin-und-bruessel-1",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "4c91746d6f94",
+   "titel": "Meistergründungszuschuss Baden-Württemberg: mehr Zeit",
+   "stufe": "bestaetigt",
+   "art": "Änderung",
+   "wann": "Künftig, Starttag noch offen",
+   "termine": [],
+   "gebiet": "Baden-Württemberg",
+   "fuer": [
+    "vor",
+    "neu",
+    "jung"
+   ],
+   "betrag": "",
+   "kurz": "Nach der Meisterprüfung bleiben künftig vier statt zwei Jahre, um den Zuschuss für die eigene Gründung zu beantragen.",
+   "achtung": "Eine geänderte Richtlinie war bei der Recherche noch nicht zu finden.",
+   "quellen": [
+    {
+     "titel": "Land Baden-Württemberg, 16.12.2026",
+     "url": "https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/hoffmeister-kraut-fordert-vorrang-fuer-die-wirtschaft-in-stuttgart-berlin-und-bruessel-1",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "8c91d0156600",
+   "titel": "Ladestationen für E-Lkw: neue Aufrufe",
+   "stufe": "angekuendigt",
+   "art": "Öffnet wieder",
+   "wann": "Geplant für Januar 2027 und Mitte 2027",
+   "termine": [],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "2026 galten bis 1 Mio. € für kleine und mittlere Firmen, sonst bis 5 Mio. €",
+   "kurz": "Zuschuss für Ladepunkte für schwere Nutzfahrzeuge, auf dem eigenen Betriebshof oder öffentlich.",
+   "achtung": "2026 war das Geld für kleine und mittlere Firmen schon nach wenigen Wochen weg. Datum und Bedingungen für 2027 sind noch nicht veröffentlicht.",
+   "quellen": [
+    {
+     "titel": "Projektträger Jülich",
+     "url": "https://www.ptj.de/foerdermoeglichkeiten/lis-e-lkw",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "a0c55a216035",
+   "titel": "ZIM: Innovationsprogramm Mittelstand öffnet wieder",
+   "stufe": "angekuendigt",
+   "art": "Öffnet wieder",
+   "wann": "Angestrebt für Anfang 2027",
+   "termine": [],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "",
+   "kurz": "Zuschuss für Forschung und Entwicklung in mittelständischen Unternehmen. Seit 7. Juli 2026 werden keine Anträge angenommen.",
+   "achtung": "Es gibt noch keinen Termin. Auch die Bedingungen können sich ändern.",
+   "quellen": [
+    {
+     "titel": "IHK Südlicher Oberrhein",
+     "url": "https://www.ihk.de/freiburg/unternehmen-beraten/innovation-und-digitalisierung/aktuelles-services-kontakte/zim-wieder-offen-7271008",
+     "amtlich": false
+    },
+    {
+     "titel": "Silicon Saxony, 10.12.2026",
+     "url": "https://silicon-saxony.de/zim-ab-2027-was-unternehmen-jetzt-vorbereiten-koennen/",
+     "amtlich": false
+    }
+   ]
+  },
+  {
+   "id": "e185eb72335c",
+   "titel": "Regionalförderung Rheinland-Pfalz öffnet wieder",
+   "stufe": "angekuendigt",
+   "art": "Öffnet wieder",
+   "wann": "Voraussichtlich Anfang 2027",
+   "termine": [],
+   "gebiet": "Rheinland-Pfalz",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "Bisher bis zu 35 %",
+   "kurz": "Zuschuss, um eine Betriebsstätte zu errichten oder zu erweitern. Für gewerbliche kleine und mittlere Unternehmen und Beherbergungsbetriebe.",
+   "achtung": "Gilt nur im festgelegten Fördergebiet. Die Regeln werden gerade überarbeitet.",
+   "quellen": [
+    {
+     "titel": "ISB Rheinland-Pfalz",
+     "url": "https://www.isb.rlp.de/wirtschaft/gruenden-nachfolgen.html",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "e9953e2d7532",
+   "titel": "NRW.SeedCap wird erweitert",
+   "stufe": "angekuendigt",
+   "art": "Änderung",
+   "wann": "Ab 1. Januar 2027",
+   "termine": [
+    "2027-01-01"
+   ],
+   "gebiet": "Nordrhein-Westfalen",
+   "fuer": [
+    "neu",
+    "jung"
+   ],
+   "betrag": "",
+   "kurz": "Beteiligungskapital für junge, innovative Firmen. NRW.SeedCon und NRW.SeedCap werden zu einem Angebot zusammengelegt.",
+   "achtung": "Die neuen Bedingungen will die NRW.BANK erst noch bekannt geben.",
+   "quellen": [
+    {
+     "titel": "NRW.BANK",
+     "url": "https://www.nrwbank.de/de/gruender/",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "73443779e805",
+   "titel": "EXIST-Women 2027",
+   "stufe": "angekuendigt",
+   "art": "Frist",
+   "wann": "Bewerbung bei der Hochschule, zum Beispiel Bochum bis 31. Januar 2027",
+   "termine": [
+    "2027-01-31"
+   ],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "vor"
+   ],
+   "betrag": "Noch nicht festgelegt",
+   "kurz": "Unterstützung für Frauen, die eine Gründung vorbereiten. Bewerben kann man sich nur bei einer teilnehmenden Hochschule, nicht beim Bund.",
+   "achtung": "Jede Hochschule hat eine eigene Frist. Die neue Richtlinie lag der Hochschule Bochum noch nicht vor, deshalb sind die Beträge offen.",
+   "quellen": [
+    {
+     "titel": "Hochschule Bochum",
+     "url": "https://www.hochschule-bochum.de/gruendung/gruendungsberatung/gruendungs-news-detaildarstellung/n/jetzt-fuer-exist-women-bewerben/",
+     "amtlich": true
+    },
+    {
+     "titel": "EXIST",
+     "url": "https://exist.de/en/programm/women/antragsstellung/",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "1c1ffb61f3db",
+   "titel": "EU-Zuschuss für Marken und Patente (SME Fund)",
+   "stufe": "angekuendigt",
+   "art": "Öffnet wieder",
+   "wann": "Voraussichtlich Februar 2027",
+   "termine": [],
+   "gebiet": "EU",
+   "fuer": [
+    "neu",
+    "jung",
+    "alt"
+   ],
+   "betrag": "Noch nicht festgelegt",
+   "kurz": "Gutscheine für kleine und mittlere Unternehmen, die eine Marke, ein Design oder ein Patent anmelden.",
+   "achtung": "Das Geld ist begrenzt, wer zuerst kommt, ist im Vorteil. Den Februar nennt das finnische Patentamt, die Seite des zuständigen EU-Amts ließ sich nicht prüfen.",
+   "quellen": [
+    {
+     "titel": "Finnisches Patentamt PRH",
+     "url": "https://www.prh.fi/en/presentation_and_duties/information_and_services/ipr_information_for_smes/sme_fund_-_grant_programme_for_smes.html",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "206e175e6c65",
+   "titel": "Bonus für Wärmepumpen aus der EU",
+   "stufe": "angekuendigt",
+   "art": "Änderung",
+   "wann": "Geplant für Januar bis März 2027",
+   "termine": [],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "privat"
+   ],
+   "betrag": "30 % Grundförderung für Geräte aus der EU, für andere vielleicht nur 15 %",
+   "kurz": "Bei der Heizungsförderung soll künftig zählen, wo die Wärmepumpe gebaut wurde.",
+   "achtung": "Noch nicht beschlossen. Vor dem Kauf nach dem Herstellungsland fragen.",
+   "quellen": [
+    {
+     "titel": "KfW 458, Fragen und Antworten",
+     "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "dcb13672328c",
+   "titel": "Aufstiegs-BAföG: mehr Geld für Meister und Fachwirte",
+   "stufe": "angekuendigt",
+   "art": "Änderung",
+   "wann": "Geplant ab 1. August 2027",
+   "termine": [
+    "2027-08-01"
+   ],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "privat"
+   ],
+   "betrag": "Bis 18.000 € statt 15.000 € für Lehrgang und Prüfung, bis 4.000 € für das Meisterstück",
+   "kurz": "Wer besteht, soll 60 % statt 50 % des Darlehens erlassen bekommen. Zuschüsse vom Arbeitgeber sollen nicht mehr angerechnet werden.",
+   "achtung": "Das Kabinett hat zugestimmt. Eine Zustimmung von Bundestag und Bundesrat war nicht zu finden.",
+   "quellen": [
+    {
+     "titel": "Bundesregierung, 15.07.2026",
+     "url": "https://www.bundesregierung.de/breg-de/aktuelles/aufstiegs-bafoeg-reform-2026-1674632",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "fd49c5caf51a",
+   "titel": "Neue Bauförderung: ein Programm für Neubau, eins für Bestand",
+   "stufe": "angekuendigt",
+   "art": "Neu",
+   "wann": "Geplant für Mitte 2027",
+   "termine": [],
+   "gebiet": "Bundesweit",
+   "fuer": [
+    "privat"
+   ],
+   "betrag": "Noch nicht festgelegt",
+   "kurz": "Die bisherigen Programme der KfW sollen zu zwei Programmen werden. Beim Neubau sollen Familien im Mittelpunkt stehen.",
+   "achtung": "Nur aus Presseberichten über Aussagen der Bauministerin. Auf den geprüften Seiten von KfW und Bauministerium stand dazu noch nichts.",
+   "quellen": [
+    {
+     "titel": "Interhyp, 30.11.2026",
+     "url": "https://www.interhyp.de/ratgeber/news/foerderungen2027-relevante-fristen-und-kuerzungen/",
+     "amtlich": false
+    },
+    {
+     "titel": "dts, 29.12.2026",
+     "url": "https://www.ad-hoc-news.de/politik/eigenheimfoerderung-hubertz-plant-zwei-programme-ab-sommer-2027/70708112",
+     "amtlich": false
+    }
+   ]
+  },
+  {
+   "id": "b77f7caf75c6",
+   "titel": "Meistergründungsprämie Brandenburg: Nachfolger",
+   "stufe": "moeglich",
+   "art": "Neu",
+   "wann": "Vielleicht ab Januar 2027",
+   "termine": [],
+   "gebiet": "Brandenburg",
+   "fuer": [
+    "vor",
+    "neu"
+   ],
+   "betrag": "Bisher bis 12.000 €, plus bis 7.000 € für einen neuen Arbeitsplatz",
+   "kurz": "Prämie für Handwerksmeister, die einen Betrieb gründen oder übernehmen. Das bisherige Programm endet am 31. Dezember 2026.",
+   "achtung": "Der Landtag muss zustimmen. Auf den Seiten des Ministeriums war noch keine neue Richtlinie zu finden.",
+   "quellen": [
+    {
+     "titel": "Deutsche Handwerks-Zeitung, 20.11.2026",
+     "url": "https://www.deutsche-handwerks-zeitung.de/meisterbonus-meisterpraemie-meister-extra-145931/",
+     "amtlich": false
+    },
+    {
+     "titel": "Bisherige Regeln, Land Brandenburg",
+     "url": "https://mweke.brandenburg.de/de/fischer-brandenburg-braucht-ein-starkes-handwerk/brandenburg_06.c.845565.de",
+     "amtlich": true
+    }
+   ]
+  },
+  {
+   "id": "86e53d3e6f74",
+   "titel": "Starthilfe für Junglandwirte (Niedersachsen)",
+   "stufe": "moeglich",
+   "art": "Frist",
+   "wann": "Antrag bis 15. März 2027",
+   "termine": [
+    "2027-03-15"
+   ],
+   "gebiet": "Niedersachsen",
+   "fuer": [
+    "neu"
+   ],
+   "betrag": "100.000 € bei Neugründung, 70.000 € bei Übernahme in der Familie",
+   "kurz": "Pauschaler Zuschuss für Landwirte bis 40 Jahre, die einen Betrieb gegründet oder übernommen haben.",
+   "achtung": "Bisher nur ein Entwurf vom 4. Dezember 2026. Die Niederlassung muss spätestens am 1. Januar 2027 erfolgt sein.",
+   "quellen": [
+    {
+     "titel": "Landberatung, 14.12.2026",
+     "url": "https://www.landberatung.de/existenzgruendungsprogramm-fuer-junglandwirte-wird-2027-fortgesetzt/",
+     "amtlich": false
+    }
+   ]
+  }
+ ]
+}

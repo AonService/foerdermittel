@@ -422,6 +422,8 @@ def webdaten(db, basis):
         liste.append(p)
     liste.sort(key=lambda p: (p["datum"], p["id"]), reverse=True)
     schreiben(ziel / "liste.json", liste)
+    bald = basis / "redaktion" / "kommt-bald.json"       # von Hand recherchiert, siehe README
+    schreiben(ziel / "bald.json", json.loads(bald.read_text("utf-8")) if bald.exists() else {"stand": "", "ohne_fund": [], "eintraege": []})
     schreiben(ziel / "aenderungen.json", [dict(zip(("datum", "id", "titel", "art", "felder"), r)) for r in
               db.execute("SELECT datum,id,titel,art,felder FROM aenderung ORDER BY nr DESC LIMIT 1000")])
 
